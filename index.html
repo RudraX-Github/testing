@@ -1,1250 +1,476 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth overflow-x-hidden">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="referrer" content="no-referrer" />
-  <title>Clinical Mycology & Ayurvedic R&D Atlas — Location & Severity Reference</title>
-  <script src="https://cdn.tailwindcss.com"></script>
+  <title>Master Data Analytics — Surat Live Seminars &amp; 3-Day Workshop</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] },
+          colors: {
+            obsidian: '#060911',
+            cardbg: '#0d1322',
+            cyanGlow: '#22d3ee',
+            emeraldGlow: '#10b981',
+            goldGlow: '#f59e0b'
+          }
+        }
+      }
+    };
+  </script>
   <style>
     body {
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
-      background-color: #f8fafc;
-      color: #0f172a;
-      scroll-behavior: smooth;
+      background-color: #060911;
+      color: #f8fafc;
+      font-family: 'Inter', sans-serif;
     }
-    h1, h2, h3, h4 {
-      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    .aura-bg {
+      background:
+        radial-gradient(circle at 15% 15%, rgba(16, 185, 129, 0.14), transparent 40%),
+        radial-gradient(circle at 85% 20%, rgba(34, 211, 238, 0.14), transparent 42%),
+        radial-gradient(circle at 50% 85%, rgba(245, 158, 11, 0.08), transparent 45%),
+        #060911;
     }
-    .font-mono-code {
-      font-family: 'JetBrains Mono', monospace;
+    .glass-card {
+      background: rgba(13, 19, 34, 0.78);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(148, 163, 184, 0.16);
     }
-    .no-scrollbar::-webkit-scrollbar { display: none; }
-    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-    .photo-card img {
-      transition: transform 0.3s ease;
-    }
-    .photo-card:hover img {
-      transform: scale(1.04);
-    }
-    .lightbox-zoomed {
-      transform: scale(1.65);
-      cursor: zoom-out;
-    }
-    .lightbox-normal {
-      transform: scale(1);
-      cursor: zoom-in;
-    }
-    @media print {
-      .no-print { display: none !important; }
-      body { background: #fff; }
-      article { break-inside: avoid; box-shadow: none !important; border: 1px solid #cbd5e1 !important; }
+    .glass-card-active {
+      border-color: rgba(34, 211, 238, 0.75);
+      box-shadow: 0 0 28px rgba(34, 211, 238, 0.18);
     }
   </style>
 </head>
-<body class="antialiased selection:bg-emerald-100 selection:text-emerald-900">
+<body class="aura-bg min-h-screen overflow-x-hidden antialiased selection:bg-cyan-400/30 selection:text-white">
 
-  <!-- Medical R&D Disclaimer Banner -->
-  <div class="bg-slate-900 text-slate-200 text-xs border-b border-slate-800">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
-      <div class="flex items-center gap-2">
-        <span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/30 uppercase tracking-wider">
-          Ayurvedic R&amp;D Reference
-        </span>
-        <p class="text-slate-300">
-          <strong>Medical Disclaimer:</strong> Compiled for educational, clinical mycology, and Ayurvedic product formulation R&amp;D. Does not replace professional clinical diagnosis.
-        </p>
-      </div>
-      <div class="text-slate-400 font-mono-code text-[11px] shrink-0">
-        9 Infections &bull; Multi-Image Location Galleries &bull; Infection Severity Grading
-      </div>
-    </div>
-  </div>
-
-  <!-- Header -->
-  <header class="bg-white border-b border-slate-200">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-7">
-      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
-        <div class="max-w-3xl">
-          <div class="flex flex-wrap items-center gap-2 mb-2.5">
-            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
-              <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
-              Clinical Mycology &amp; Dermato-Formulation Atlas
-            </span>
-            <span id="preloadStatusBadge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-700 border border-slate-200">
-              Loading Clinical Gallery...
-            </span>
-          </div>
-          <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-            Human Skin Fungal Infections: Clinical Location &amp; Severity Atlas
-          </h1>
-          <p class="mt-2 text-slate-600 text-sm leading-relaxed">
-            Comprehensive visual reference across <strong>Dry (Keratinophilic)</strong> and <strong>Wet (Macerated &amp; Exudative)</strong> skin fungal infections organized by anatomical location, paired with <strong>Infection-Level Severity Grading (Mild, Moderate, Severe)</strong> and Ayurvedic formulation protocols.
-          </p>
-        </div>
-
-        <div class="flex flex-wrap items-center gap-2.5 shrink-0 no-print">
-          <button onclick="openDiffModal()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold bg-slate-900 text-white hover:bg-slate-800 transition shadow-sm">
-            <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17V7m0 10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h2a2 2 0 012 2m0 10a2 2 0 002 2h2a2 2 0 002-2M9 7a2 2 0 012-2h2a2 2 0 012 2m0 10V7m0 10a2 2 0 002 2h2a2 2 0 002-2V7a2 2 0 00-2-2h-2a2 2 0 00-2 2"/></svg>
-            Differential Matrix
-          </button>
-          <button onclick="refreshLiveImages()" id="refreshBtn" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl text-sm font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100 transition">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
-            Refresh Gallery
-          </button>
-          <button onclick="window.print()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold bg-white text-slate-700 border border-slate-300 hover:bg-slate-50 transition">
-            Print Dossier
-          </button>
+  <!-- Top Bar -->
+  <header class="sticky top-0 z-40 border-b border-slate-800/70 bg-obsidian/80 backdrop-blur-md">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6">
+      <div class="flex items-center gap-2.5">
+        <span class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-emerald-400 to-cyan-400 text-slate-950 font-black text-sm">DA</span>
+        <div>
+          <p class="text-sm font-bold tracking-tight text-white">Data Analytics Live</p>
+          <p class="text-[11px] text-slate-400">Personal Mentor-Led • Surat</p>
         </div>
       </div>
+      <nav class="hidden sm:flex items-center gap-6 text-sm text-slate-300">
+        <a href="#programs" class="hover:text-cyan-300 transition">Programs</a>
+        <a href="#curriculum" class="hover:text-cyan-300 transition">Curriculum</a>
+        <a href="#register" class="hover:text-cyan-300 transition">Register</a>
+      </nav>
+      <a href="#register" class="rounded-full bg-gradient-to-r from-emerald-400 to-cyan-400 px-4 py-2 text-xs sm:text-sm font-bold text-slate-950 shadow-lg shadow-cyan-500/20 hover:opacity-95 transition">
+        Book Seat
+      </a>
     </div>
   </header>
 
-  <!-- Sticky Control Bar -->
-  <nav aria-label="Filter and Search Controls" class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm no-print">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
-      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 lg:pb-0">
-          <button onclick="setFilter('all')" id="filter-all" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-white transition shrink-0">
-            All Infections (9)
-          </button>
-          <button onclick="setFilter('dry')" id="filter-dry" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 transition shrink-0 flex items-center gap-1.5">
-            <span class="w-2 h-2 rounded-full bg-amber-500"></span>
-            Dry / Keratinophilic (5)
-          </button>
-          <button onclick="setFilter('wet')" id="filter-wet" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-sky-50 text-sky-800 border border-sky-200 hover:bg-sky-100 transition shrink-0 flex items-center gap-1.5">
-            <span class="w-2 h-2 rounded-full bg-sky-500"></span>
-            Wet / Macerated (4)
-          </button>
-        </div>
-
-        <div class="relative w-full lg:w-72">
-          <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
-          <input type="text" id="searchInput" oninput="handleSearch(this.value)" placeholder="Search infection, location, pathogen..." class="w-full pl-9 pr-3 py-1.5 text-xs bg-slate-50 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500" />
-        </div>
+  <!-- Hero Section -->
+  <section class="relative overflow-hidden px-4 pt-8 pb-10 sm:px-6 sm:pt-16 sm:pb-20">
+    <div class="mx-auto max-w-4xl text-center">
+      <div class="mb-5 inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-500/10 px-3.5 py-1.5 text-xs font-semibold text-emerald-300">
+        <span class="h-2 w-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        Live &amp; Practical Training • Direct Mentor-Led (No Boring Theory)
       </div>
-
-      <div id="quickJumpBar" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-2.5 mt-2.5 border-t border-slate-100 text-[11px]">
-        <span class="text-slate-400 font-semibold uppercase tracking-wider mr-1 shrink-0">Jump to:</span>
+      <h1 class="text-3xl sm:text-5xl md:text-6xl font-black tracking-tight text-white leading-[1.1]">
+        Stop Guessing. <br class="hidden sm:inline" />
+        <span class="bg-gradient-to-r from-emerald-300 via-cyan-300 to-amber-300 bg-clip-text text-transparent">Command the Data.</span>
+      </h1>
+      <p class="mx-auto mt-5 max-w-2xl text-sm sm:text-lg text-slate-300 leading-relaxed">
+        Whether you are a <strong class="text-white">student</strong> building a job-ready portfolio, a <strong class="text-white">working professional</strong> automating Excel reports, or a <strong class="text-white">Business owner</strong> scaling profits—pick your practical pass below.
+      </p>
+      <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3.5">
+        <a href="#programs" class="w-full sm:w-auto rounded-xl bg-gradient-to-r from-emerald-400 to-cyan-400 px-7 py-3.5 text-sm font-extrabold text-slate-950 shadow-xl shadow-cyan-500/20 hover:scale-[1.02] transition">
+          Choose Your Pass (From ₹299)
+        </a>
+        <a href="#curriculum" class="w-full sm:w-auto rounded-xl border border-slate-700 bg-slate-900/70 px-7 py-3.5 text-sm font-semibold text-slate-200 hover:border-cyan-400/50 transition">
+          Explore Live Project Stack
+        </a>
       </div>
     </div>
-  </nav>
+  </section>
 
-  <!-- Main Atlas Content -->
-  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-    <div id="emptyState" class="hidden bg-white rounded-2xl border border-slate-200 p-12 text-center">
-      <p class="text-slate-500 font-medium">No fungal infections match your current filter.</p>
-      <button onclick="resetFilters()" class="mt-3 px-4 py-2 rounded-lg text-xs font-semibold bg-slate-900 text-white hover:bg-slate-800">Reset Filters</button>
+  <!-- 3-Tier Programs Section -->
+  <section id="programs" class="px-4 py-10 sm:px-6">
+    <div class="mx-auto max-w-6xl">
+      <div class="mb-8 text-center">
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Select Your Training Pass</h2>
+        <p class="mt-2 text-sm text-slate-400">Tap any card below to pre-select it in the registration form.</p>
+      </div>
+
+      <div class="grid gap-6 md:grid-cols-3">
+        <!-- Tier 1 -->
+        <div id="card-299" class="glass-card rounded-2xl p-5 sm:p-6 flex flex-col justify-between transition cursor-pointer hover:border-cyan-400/50" data-pass="299">
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="rounded-full bg-slate-800 px-3 py-1 text-xs font-semibold text-cyan-300">2-Hour Seminar</span>
+              <span class="text-xs font-semibold text-amber-300">19 December</span>
+            </div>
+            <h3 class="mt-4 text-xl font-bold text-white">Dashboarding &amp; Data Visualization in Excel</h3>
+            <p class="mt-2 text-xs sm:text-sm text-slate-400 leading-relaxed">
+              Turn messy raw spreadsheets into clean, interactive 1-click executive dashboards.
+            </p>
+            <div class="mt-5 flex items-center gap-2.5">
+              <span class="text-3xl font-black text-amber-400">₹299</span>
+              <span class="text-xs text-slate-500 line-through">₹999</span>
+              <span class="rounded-full bg-emerald-500/20 border border-emerald-400/30 px-2.5 py-0.5 text-[11px] font-bold text-emerald-300">70% OFF</span>
+            </div>
+            <ul class="mt-5 space-y-2.5 text-xs sm:text-sm text-slate-300">
+              <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">✓</span> Pivot Tables, Slicers &amp; Timelines</li>
+              <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">✓</span> Key Performance Indicator (KPI) Cards</li>
+              <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">✓</span> SUMIFS, XLOOKUP &amp; Clean Charts</li>
+              <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">✓</span> Ready-to-use Dashboard</li>
+            </ul>
+          </div>
+          <button type="button" data-select-pass="299" class="mt-6 w-full rounded-xl border border-cyan-400/40 bg-cyan-500/10 py-3 text-sm font-bold text-cyan-300 hover:bg-cyan-400 hover:text-slate-950 transition">
+            Select ₹299 Pass
+          </button>
+        </div>
+
+        <!-- Tier 2 -->
+        <div id="card-499" class="glass-card rounded-2xl p-5 sm:p-6 flex flex-col justify-between transition cursor-pointer hover:border-cyan-400/50" data-pass="499">
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="rounded-full bg-slate-800 px-3 py-1 text-xs font-semibold text-emerald-300">3-Hour Special</span>
+              <span class="text-xs font-semibold text-amber-300">20 December</span>
+            </div>
+            <h3 class="mt-4 text-xl font-bold text-white">Importance of Data Analytics</h3>
+            <p class="mt-2 text-xs sm:text-sm text-slate-400 leading-relaxed">
+              Learn how top companies &amp; Smart businesses use data to cut losses and boost margins.
+            </p>
+            <div class="mt-5 flex items-center gap-2.5">
+              <span class="text-3xl font-black text-amber-400">₹499</span>
+              <span class="text-xs text-slate-500 line-through">₹1,499</span>
+              <span class="rounded-full bg-emerald-500/20 border border-emerald-400/30 px-2.5 py-0.5 text-[11px] font-bold text-emerald-300">67% OFF</span>
+            </div>
+            <ul class="mt-5 space-y-2.5 text-xs sm:text-sm text-slate-300">
+              <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">✓</span> 4 Types of Analytics &amp; Business ROI</li>
+              <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">✓</span> Real Case Study Breakdown</li>
+              <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">✓</span> Generative AI + Analytics Workflow</li>
+              <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">✓</span> 90-Day Career &amp; Business Roadmap</li>
+            </ul>
+          </div>
+          <button type="button" data-select-pass="499" class="mt-6 w-full rounded-xl border border-emerald-400/40 bg-emerald-500/10 py-3 text-sm font-bold text-emerald-300 hover:bg-emerald-400 hover:text-slate-950 transition">
+            Select ₹499 Pass
+          </button>
+        </div>
+
+        <!-- Tier 3 (Hero) -->
+        <div id="card-999" class="glass-card glass-card-active relative rounded-2xl p-5 sm:p-6 flex flex-col justify-between transition cursor-pointer" data-pass="999">
+          <div class="absolute -top-3 right-3 sm:right-5 rounded-full bg-gradient-to-r from-emerald-400 to-cyan-400 px-3 py-1 text-[10px] sm:text-[11px] font-black uppercase tracking-wider text-slate-950 shadow">
+            Best Value • Live Project
+          </div>
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="rounded-full bg-cyan-500/20 px-3 py-1 text-xs font-semibold text-cyan-300">3-Day Workshop</span>
+              <span class="text-xs text-amber-300 font-semibold">Starts 21 December</span>
+            </div>
+            <h3 class="mt-4 text-xl font-bold text-white">End-to-End Data Analytics Live Project</h3>
+            <p class="mt-2 text-xs sm:text-sm text-slate-300 leading-relaxed">
+              Work on a real multi-state dataset from raw CSV cleaning to an interactive Power BI dashboard.
+            </p>
+            <div class="mt-5 flex items-center gap-2.5">
+              <span class="text-3xl font-black text-amber-400">₹999</span>
+              <span class="text-xs text-slate-500 line-through">₹2,999</span>
+              <span class="rounded-full bg-emerald-500/20 border border-emerald-400/30 px-2.5 py-0.5 text-[11px] font-bold text-emerald-300">67% OFF</span>
+            </div>
+            <ul class="mt-5 space-y-2.5 text-xs sm:text-sm text-slate-200">
+              <li class="flex items-start gap-2"><span class="text-cyan-400 font-bold">✓</span> <strong>Day 1:</strong> Excel Cleaning &amp; MySQL Star Schema</li>
+              <li class="flex items-start gap-2"><span class="text-cyan-400 font-bold">✓</span> <strong>Day 2:</strong> Python Exploratory Data Analysis</li>
+              <li class="flex items-start gap-2"><span class="text-cyan-400 font-bold">✓</span> <strong>Day 3:</strong> Power BI + DAX Live Dashboard</li>
+              <li class="flex items-start gap-2"><span class="text-cyan-400 font-bold">✓</span> Complete Live Project for Your Resume</li>
+            </ul>
+          </div>
+          <button type="button" data-select-pass="999" class="mt-6 w-full rounded-xl bg-gradient-to-r from-emerald-400 to-cyan-400 py-3 text-sm font-extrabold text-slate-950 shadow-lg shadow-cyan-500/20 hover:opacity-95 transition">
+            Select ₹999 Workshop
+          </button>
+        </div>
+      </div>
     </div>
+  </section>
 
-    <div id="atlasContainer" class="space-y-10"></div>
-
-    <!-- Cross-Pathology R&D Synthesis Footer -->
-    <section class="mt-14 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-      <div class="bg-slate-900 px-6 py-5 border-b border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+  <!-- Curriculum Preview Tabs -->
+  <section id="curriculum" class="px-4 py-12 sm:px-6">
+    <div class="mx-auto max-w-4xl glass-card rounded-2xl p-6 sm:p-8">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-slate-800 pb-5">
         <div>
-          <span class="text-[11px] font-mono-code uppercase tracking-wider text-emerald-400">Cross-Pathology R&amp;D Synthesis</span>
-          <h2 class="text-lg sm:text-xl font-bold text-white mt-0.5">Core Pathological Drivers &amp; Ayurvedic Vehicle Selection Matrix</h2>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white">What You Will Actually Practice</h2>
+          <p class="text-xs sm:text-sm text-slate-400 mt-1">100% hands-on workflow using real datasets—no slide-reading.</p>
         </div>
-        <span class="text-xs text-slate-400">Baseline Comparison: Allylamines vs. Azoles vs. Classical Dravyas</span>
-      </div>
-      <div class="p-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
-        <div class="p-4 rounded-xl bg-amber-50/60 border border-amber-200/80">
-          <div class="text-xs font-bold uppercase tracking-wider text-amber-800 mb-1.5">1. Acid Mantle Disruption</div>
-          <p class="text-xs text-slate-700 leading-relaxed">Healthy stratum corneum maintains a <strong>pH of 4.5–5.5</strong>. Alkaline soaps, sweat stagnation, and synthetic occlusion raise skin pH, activating dermatophyte keratinases. Formulations must restore mild acidity.</p>
-        </div>
-        <div class="p-4 rounded-xl bg-sky-50/60 border border-sky-200/80">
-          <div class="text-xs font-bold uppercase tracking-wider text-sky-800 mb-1.5">2. Microbiome &amp; Glycation</div>
-          <p class="text-xs text-slate-700 leading-relaxed">Broad-spectrum antibiotics deplete protective <em>Staphylococcus epidermidis</em>, while elevated skin glucose in diabetes feeds <em>Candida</em> overgrowth (<em>Kleda</em> &amp; <em>Kapha</em> accumulation).</p>
-        </div>
-        <div class="p-4 rounded-xl bg-emerald-50/60 border border-emerald-200/80">
-          <div class="text-xs font-bold uppercase tracking-wider text-emerald-800 mb-1.5">3. Dry vs. Wet Vehicle Rule</div>
-          <p class="text-xs text-slate-700 leading-relaxed"><strong>Dry (Hyperkeratotic):</strong> Requires penetrative, mildly keratolytic carriers (<em>Karanja, Chakramarda, Tankana</em>). <strong>Wet (Macerated):</strong> Never use heavy oils; use astringent powders/lotions (<em>Yashad Bhasma, Lodhra, Nimba</em>).</p>
-        </div>
-        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
-          <div class="text-xs font-bold uppercase tracking-wider text-slate-800 mb-1.5">4. Allopathic Benchmark</div>
-          <p class="text-xs text-slate-700 leading-relaxed"><strong>Allylamines (Terbinafine):</strong> Inhibit squalene epoxidase (fungicidal for dry dermatophytes). <strong>Azoles (Clotrimazole/Ketoconazole):</strong> Inhibit ergosterol synthesis (broad-spectrum for yeasts &amp; dermatophytes).</p>
+        <div class="grid grid-cols-3 sm:flex gap-2 w-full sm:w-auto" role="tablist">
+          <button type="button" data-tab="t299" class="tab-btn rounded-lg px-2 sm:px-3.5 py-2.5 sm:py-2 text-[11px] sm:text-xs font-bold bg-slate-800 text-slate-300 hover:text-white transition text-center">₹299 Excel</button>
+          <button type="button" data-tab="t499" class="tab-btn rounded-lg px-2 sm:px-3.5 py-2.5 sm:py-2 text-[11px] sm:text-xs font-bold bg-slate-800 text-slate-300 hover:text-white transition text-center">₹499 Analytics</button>
+          <button type="button" data-tab="t999" class="tab-btn rounded-lg px-2 sm:px-3.5 py-2.5 sm:py-2 text-[11px] sm:text-xs font-bold bg-cyan-400 text-slate-950 transition text-center">₹999 Project</button>
         </div>
       </div>
-    </section>
-  </main>
 
-  <!-- Differential Diagnosis Matrix Modal -->
-  <div id="diffModal" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true">
-    <div class="max-w-5xl w-full bg-white rounded-2xl border border-slate-200 shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
-      <div class="px-6 py-4 bg-slate-900 text-white flex items-center justify-between">
-        <div>
-          <span class="text-[11px] font-mono-code uppercase tracking-wider text-emerald-400">Clinical Mycology Differential</span>
-          <h3 class="text-lg font-bold">Fungal vs. Non-Fungal Look-Alikes &amp; Wet/Dry Comparison</h3>
+      <div id="tab-content" class="mt-6 text-sm text-slate-300 space-y-3">
+        <!-- Populated dynamically by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Registration Form Section -->
+  <section id="register" class="px-4 py-12 sm:px-6 pb-20">
+    <div class="mx-auto max-w-2xl glass-card rounded-2xl p-6 sm:p-8 border-cyan-400/30">
+      <div class="text-center mb-6">
+        <span class="inline-block rounded-full bg-amber-400/15 px-3 py-1 text-xs font-bold text-amber-300">Limited Seats Per Batch</span>
+        <h2 class="mt-3 text-2xl sm:text-3xl font-black text-white">Register Your Seat</h2>
+        <p class="mt-1.5 text-xs sm:text-sm text-slate-400">Fill in your details below and confirm instantly on WhatsApp.</p>
+      </div>
+
+      <form id="regForm" class="space-y-4" novalidate>
+        <!-- Selected Pass Banner -->
+        <div class="rounded-xl border border-cyan-400/30 bg-cyan-500/10 px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <p class="text-[11px] uppercase tracking-wider text-cyan-300 font-bold">Selected Program</p>
+            <p id="selectedPassLabel" class="text-sm font-bold text-white">3-Day Live Project Workshop — Starts 21 Dec (₹999)</p>
+          </div>
+          <span id="selectedPassPrice" class="text-lg font-black text-amber-400">₹999</span>
         </div>
-        <button onclick="closeDiffModal()" class="p-1.5 rounded-lg bg-slate-800 text-slate-300 hover:bg-slate-700">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+
+        <div class="grid gap-4 sm:grid-cols-2">
+          <div>
+            <label for="fullName" class="block text-xs font-semibold text-slate-300 mb-1.5">Full Name *</label>
+            <input id="fullName" type="text" required placeholder="e.g. Aarav Patel" class="w-full rounded-xl border border-slate-700 bg-slate-900/90 px-4 py-3 text-base sm:text-sm text-white placeholder-slate-500 focus:border-cyan-400 focus:outline-none" />
+          </div>
+          <div>
+            <label for="phone" class="block text-xs font-semibold text-slate-300 mb-1.5">WhatsApp Number *</label>
+            <input id="phone" type="tel" required placeholder="10-digit mobile number" class="w-full rounded-xl border border-slate-700 bg-slate-900/90 px-4 py-3 text-base sm:text-sm text-white placeholder-slate-500 focus:border-cyan-400 focus:outline-none" />
+          </div>
+        </div>
+
+        <div class="grid gap-4 sm:grid-cols-2">
+          <div>
+            <label for="email" class="block text-xs font-semibold text-slate-300 mb-1.5">Email Address *</label>
+            <input id="email" type="email" required placeholder="you@example.com" class="w-full rounded-xl border border-slate-700 bg-slate-900/90 px-4 py-3 text-base sm:text-sm text-white placeholder-slate-500 focus:border-cyan-400 focus:outline-none" />
+          </div>
+          <div>
+            <label for="role" class="block text-xs font-semibold text-slate-300 mb-1.5">Current Role *</label>
+            <select id="role" class="w-full rounded-xl border border-slate-700 bg-slate-900/90 px-4 py-3 text-base sm:text-sm text-white focus:border-cyan-400 focus:outline-none">
+              <option value="Student / Fresher">Student / Fresher</option>
+              <option value="Working Professional">Working Professional</option>
+              <option value="Business Owner / Trader">Business Owner / Trader</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label for="passSelect" class="block text-xs font-semibold text-slate-300 mb-1.5">Choose Pass *</label>
+          <select id="passSelect" class="w-full rounded-xl border border-slate-700 bg-slate-900/90 px-4 py-3 text-base sm:text-sm text-white focus:border-cyan-400 focus:outline-none">
+            <option value="299">₹299 — 2-Hr Excel Dashboarding Seminar (19 December)</option>
+            <option value="499">₹499 — 3-Hr Data Analytics Special Seminar (20 December)</option>
+            <option value="999" selected>₹999 — 3-Day Live Project Workshop (Starts 21 December)</option>
+          </select>
+        </div>
+
+        <div class="flex items-start gap-2.5 pt-1">
+          <input id="consent" type="checkbox" checked class="mt-1 h-4 w-4 rounded border-slate-600 bg-slate-900 text-cyan-400 focus:ring-0" />
+          <label for="consent" class="text-xs text-slate-400 leading-relaxed">
+            I agree to receive workshop schedule, project files, and seat confirmation on WhatsApp/Email.
+            <button type="button" id="openPrivacy" class="text-cyan-300 underline hover:text-cyan-200 ml-1">Privacy Policy</button>
+          </label>
+        </div>
+
+        <p id="formError" class="hidden rounded-lg bg-rose-500/15 border border-rose-500/30 px-3.5 py-2 text-xs text-rose-300"></p>
+
+        <button type="submit" class="w-full rounded-xl bg-gradient-to-r from-emerald-400 to-cyan-400 py-3.5 text-sm sm:text-base font-black text-slate-950 shadow-xl shadow-cyan-500/20 hover:opacity-95 transition">
+          Reserve My Seat &amp; Continue to WhatsApp →
         </button>
-      </div>
-      <div class="p-6 overflow-auto">
-        <table class="w-full text-left border-collapse text-xs">
-          <thead>
-            <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
-              <th class="p-3 font-bold">Fungal Condition</th>
-              <th class="p-3 font-bold">Type &amp; Primary Pathogen</th>
-              <th class="p-3 font-bold">Key Distinguishing Clinical Sign</th>
-              <th class="p-3 font-bold">Primary Non-Fungal Look-Alike</th>
-              <th class="p-3 font-bold">How to Differentiate</th>
-            </tr>
-          </thead>
-          <tbody class="divide-y divide-slate-200 text-slate-700">
-            <tr>
-              <td class="p-3 font-semibold text-slate-900">Tinea Corporis</td>
-              <td class="p-3"><span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 font-semibold">Dry</span> <em>T. rubrum, M. canis</em></td>
-              <td class="p-3">Annular plaque with raised scaly advancing border &amp; central clearing</td>
-              <td class="p-3 font-medium">Nummular Eczema / Pityriasis Rosea</td>
-              <td class="p-3">Eczema has uniform coin-shaped crusting without central clearing; KOH prep is negative.</td>
-            </tr>
-            <tr>
-              <td class="p-3 font-semibold text-slate-900">Tinea Pedis (Moccasin)</td>
-              <td class="p-3"><span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 font-semibold">Dry</span> <em>T. rubrum</em></td>
-              <td class="p-3">Silvery powdery hyperkeratosis covering plantar sole &amp; lateral borders</td>
-              <td class="p-3 font-medium">Plantar Psoriasis / Dyshidrotic Eczema</td>
-              <td class="p-3">Psoriasis shows thicker micaceous plaques, nail pitting, and extensor elbow/knee lesions.</td>
-            </tr>
-            <tr>
-              <td class="p-3 font-semibold text-slate-900">Tinea Cruris</td>
-              <td class="p-3"><span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 font-semibold">Dry</span> <em>E. floccosum, T. rubrum</em></td>
-              <td class="p-3">Arcuate scaly border on upper inner thighs; <strong>spares the scrotum</strong></td>
-              <td class="p-3 font-medium">Cutaneous Candidiasis / Erythrasma</td>
-              <td class="p-3">Candida involves scrotum with satellite pustules; Erythrasma fluoresces coral-red under Wood's lamp.</td>
-            </tr>
-            <tr>
-              <td class="p-3 font-semibold text-slate-900">Pityriasis Versicolor</td>
-              <td class="p-3"><span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 font-semibold">Dry</span> <em>Malassezia globosa/furfur</em></td>
-              <td class="p-3">Hypo/hyperpigmented macules with fine branny scale ("evoked scale sign")</td>
-              <td class="p-3 font-medium">Vitiligo / Pityriasis Alba</td>
-              <td class="p-3">Vitiligo is completely depigmented (chalk-white) with zero surface scaling; KOH shows "spaghetti &amp; meatballs".</td>
-            </tr>
-            <tr>
-              <td class="p-3 font-semibold text-slate-900">Tinea Unguium</td>
-              <td class="p-3"><span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 font-semibold">Dry</span> <em>T. rubrum</em></td>
-              <td class="p-3">Distal subungual crumbly keratin debris, yellow-brown discoloration, onycholysis</td>
-              <td class="p-3 font-medium">Nail Psoriasis / Lichen Planus</td>
-              <td class="p-3">Nail psoriasis exhibits thimble pitting and "oil-drop" salmon patches rather than crumbly subungual debris.</td>
-            </tr>
-            <tr>
-              <td class="p-3 font-semibold text-slate-900">Cutaneous Candidiasis</td>
-              <td class="p-3"><span class="px-2 py-0.5 rounded bg-sky-100 text-sky-800 font-semibold">Wet</span> <em>Candida albicans</em></td>
-              <td class="p-3">Beefy-red macerated fold erythema with peripheral <strong>satellite pustules</strong></td>
-              <td class="p-3 font-medium">Inverse Psoriasis / Hailey-Hailey</td>
-              <td class="p-3">Inverse psoriasis is glazed, smooth, and lacks peripheral satellite papules/pustules.</td>
-            </tr>
-            <tr>
-              <td class="p-3 font-semibold text-slate-900">Interdigital Tinea Pedis</td>
-              <td class="p-3"><span class="px-2 py-0.5 rounded bg-sky-100 text-sky-800 font-semibold">Wet</span> <em>T. rubrum / T. mentagrophytes</em></td>
-              <td class="p-3">White soggy macerated 4th–5th toe web with painful fissures</td>
-              <td class="p-3 font-medium">Gram-Negative Toe Web Infection</td>
-              <td class="p-3"><em>Pseudomonas</em> co-infection produces greenish exudate, severe malodor, and Wood's lamp green fluorescence.</td>
-            </tr>
-            <tr>
-              <td class="p-3 font-semibold text-slate-900">Vesiculobullous Tinea Pedis</td>
-              <td class="p-3"><span class="px-2 py-0.5 rounded bg-sky-100 text-sky-800 font-semibold">Wet</span> <em>T. mentagrophytes</em></td>
-              <td class="p-3">Tense fluid-filled vesicles/bullae on plantar arch leaving collarette scale</td>
-              <td class="p-3 font-medium">Pompholyx (Dyshidrotic Eczema)</td>
-              <td class="p-3">Pompholyx typically presents symmetrically on lateral fingers and palms; fungal vesicles are unilateral/asymmetric.</td>
-            </tr>
-            <tr>
-              <td class="p-3 font-semibold text-slate-900">Tinea Capitis (Kerion)</td>
-              <td class="p-3"><span class="px-2 py-0.5 rounded bg-sky-100 text-sky-800 font-semibold">Wet</span> <em>M. canis / T. tonsurans</em></td>
-              <td class="p-3">Boggy, pus-oozing inflammatory scalp mass with easily plucked loose hairs</td>
-              <td class="p-3 font-medium">Bacterial Carbuncle / Cellulitis</td>
-              <td class="p-3">In Kerion, hairs pull out painlessly like butter; incision &amp; drainage is contraindicated (worsens scarring).</td>
-            </tr>
-          </tbody>
-        </table>
+      </form>
+
+      <!-- Success State -->
+      <div id="successBox" class="hidden text-center space-y-4 py-4">
+        <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-emerald-500/20 text-emerald-400 text-2xl font-black">✓</div>
+        <h3 class="text-2xl font-extrabold text-white">Registration Details Ready!</h3>
+        <p id="successSummary" class="text-sm text-slate-300 leading-relaxed"></p>
+        <div class="pt-2 flex flex-col sm:flex-row gap-3 justify-center">
+          <a id="waLink" href="#" target="_blank" rel="noopener noreferrer" class="rounded-xl bg-emerald-500 px-6 py-3.5 text-sm font-extrabold text-slate-950 hover:bg-emerald-400 transition">
+            Confirm Seat on WhatsApp
+          </a>
+          <button type="button" id="editBtn" class="rounded-xl border border-slate-700 px-6 py-3.5 text-sm font-semibold text-slate-300 hover:text-white transition">
+            Edit Details
+          </button>
+        </div>
       </div>
     </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-800/80 pt-6 pb-24 sm:pb-8 text-center text-xs text-slate-500 px-4">
+    Personal Mentor-Led Data Analytics Training • Surat, Gujarat •
+    <button type="button" id="footerPrivacy" class="text-slate-400 underline hover:text-white ml-1">Privacy Policy</button>
+  </footer>
+
+  <!-- Mobile Sticky Bottom CTA Bar -->
+  <div class="sm:hidden fixed bottom-0 inset-x-0 z-40 border-t border-slate-800 bg-obsidian/95 backdrop-blur-md px-4 py-3 flex items-center justify-between gap-3">
+    <div>
+      <p class="text-[11px] text-slate-400 leading-tight">19–21 Dec • Surat</p>
+      <p class="text-sm font-extrabold text-amber-400 leading-tight">From ₹299 <span class="text-xs font-normal text-emerald-300">(Up to 70% OFF)</span></p>
+    </div>
+    <a href="#register" class="shrink-0 rounded-xl bg-gradient-to-r from-emerald-400 to-cyan-400 px-5 py-2.5 text-xs font-black text-slate-950 shadow-lg shadow-cyan-500/20">
+      Book Seat →
+    </a>
   </div>
 
-  <!-- Lightbox Modal -->
-  <div id="lightboxModal" class="fixed inset-0 z-50 hidden bg-slate-950/92 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true">
-    <div class="max-w-4xl w-full bg-slate-900 border border-slate-700 rounded-2xl overflow-hidden shadow-2xl flex flex-col max-h-[92vh]">
-      <div class="px-5 py-3.5 bg-slate-950 border-b border-slate-800 flex items-center justify-between gap-4">
-        <div class="min-w-0">
-          <span id="lbSubTag" class="px-2 py-0.5 rounded text-[11px] font-mono-code bg-emerald-500/20 text-emerald-300 border border-emerald-500/40"></span>
-          <h3 id="lbTitle" class="text-white font-bold text-base sm:text-lg truncate mt-1"></h3>
-        </div>
-        <div class="flex items-center gap-2 shrink-0">
-          <button onclick="toggleLightboxZoom()" id="lbZoomBtn" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-200 hover:bg-slate-700 border border-slate-700">
-            Zoom 1.65x
-          </button>
-          <button onclick="closeLightbox()" class="p-1.5 rounded-lg bg-slate-800 text-slate-300 hover:bg-rose-600 hover:text-white">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
-          </button>
-        </div>
+  <!-- Privacy Policy Modal -->
+  <div id="privacyModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm">
+    <div class="glass-card max-w-md w-full rounded-2xl p-6 space-y-3">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-bold text-white">Privacy Policy</h3>
+        <button type="button" id="closePrivacy" class="text-slate-400 hover:text-white text-xl leading-none">&times;</button>
       </div>
-      <div class="relative flex-1 bg-black flex items-center justify-center overflow-auto min-h-[320px] sm:min-h-[440px] p-4">
-        <img id="lbImage" src="" alt="" referrerpolicy="no-referrer" onclick="toggleLightboxZoom()" class="max-h-[65vh] w-auto object-contain rounded-lg lightbox-normal transition-transform duration-300 select-none" />
-      </div>
-      <div class="px-5 py-3.5 bg-slate-950 border-t border-slate-800 flex items-center justify-between text-xs text-slate-300">
-        <span id="lbCaption" class="truncate"></span>
-        <div class="flex items-center gap-2 shrink-0">
-          <button onclick="stepLightbox(-1)" class="px-3 py-1.5 rounded-lg font-semibold bg-slate-800 text-slate-200 hover:bg-slate-700 border border-slate-700">&larr; Prev</button>
-          <button onclick="stepLightbox(1)" class="px-3 py-1.5 rounded-lg font-semibold bg-slate-800 text-slate-200 hover:bg-slate-700 border border-slate-700">Next &rarr;</button>
-        </div>
-      </div>
+      <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+        Your name, WhatsApp number, and email address are collected strictly to share seminar/workshop schedules, batch links, and learning materials. Your data is never sold, rented, or shared with third-party marketers.
+      </p>
+      <button type="button" id="okPrivacy" class="w-full rounded-xl bg-slate-800 py-2.5 text-xs font-bold text-white hover:bg-slate-700 transition">Got It</button>
     </div>
   </div>
 
   <script>
-    /**
-     * PERMANENTLY CONNECTED GOOGLE APPS SCRIPT WEB APP URL
-     * Automatically fetches, maps, and preloads all clinical images on page load.
-     */
-    const DEFAULT_WEB_APP_URL = "https://script.google.com/macros/s/AKfycby8QrqmKzEATSIOklo7swxiR6D_OH_A2H6jCEofnPGKVzUqKYVLhrdOxB4kJlxRaKtV/exec";
-    const CACHE_STORAGE_KEY = "mycology_clinical_gallery_cache_v2";
-
-    const INFECTIONS_DATA = [
-      {
-        id: "tinea-corporis",
-        number: "01",
-        category: "dry",
-        name: "Tinea Corporis (Ringworm)",
-        driveFolderMatch: ["1 tinea corporis", "tinea corporis"],
-        subtitle: "Superficial Keratinophilic Dermatophytosis of Glabrous Skin",
-        pathogens: "Trichophyton rubrum, Microsporum canis (zoophilic), Trichophyton tonsurans",
-        presentation: "Well-demarcated, annular (ring-shaped) erythematous plaques featuring a raised, actively scaling advancing border and central clearing.",
-        locationGalleries: [
-          {
-            locName: "Trunk Chest & Back",
-            driveSubfolderMatch: ["trunk chest", "trunk", "back"],
-            siteNote: "High sweat retention under clothing accelerates radial expansion and coalescing polycyclic rings.",
-            images: []
-          },
-          {
-            locName: "Arms & Forearms",
-            driveSubfolderMatch: ["arms", "forearms"],
-            siteNote: "Frequently inoculated via direct contact with pets (zoophilic M. canis) or sports friction.",
-            images: []
-          },
-          {
-            locName: "Legs & Shins",
-            driveSubfolderMatch: ["legs", "shins"],
-            siteNote: "Thicker leg keratin and coarse hair follicles predispose to deep follicular invasion (Majocchi's granuloma).",
-            images: []
-          },
-          {
-            locName: "Neck & Face (Tinea Faciei)",
-            driveSubfolderMatch: ["neck", "face", "faciei"],
-            siteNote: "Often lacks classic central clearing due to sebaceous density and sun exposure; mimics contact dermatitis.",
-            images: []
-          }
-        ],
-        severity: {
-          mild: {
-            label: "Grade 1: Mild (Localized)",
-            summary: "Single or few discrete annular plaques (<3 cm) confined to superficial stratum corneum with fine dry scaling.",
-            ayurvedicRx: "Topical Karanja-Nimba light emulsion or Chakramarda (Cassia tora) hydro-alcoholic spray applied 1 cm beyond active rim."
-          },
-          moderate: {
-            label: "Grade 2: Moderate (Expanding)",
-            summary: "Multiple expanding ring lesions (3–8 cm) with raised erythematous scaling rims, central clearing, and sweat-triggered pruritus.",
-            ayurvedicRx: "Chakramarda + Shuddha Gandhak (purified sulfur) cream with mild natural salicylic/citric buffer to penetrate scaly border."
-          },
-          severe: {
-            label: "Grade 3: Severe / Chronic (Polycyclic / Incognito)",
-            summary: "Large coalescing polycyclic sheets (>10 cm), steroid-modified Tinea Incognito, or deep perifollicular Majocchi's granuloma nodules.",
-            ayurvedicRx: "Dual protocol: Internal Raktashodhaka (Manjistha, Khadira, Guduchi) + non-steroidal topical (Yashtimadhu + Nimba + Karanj)."
-          }
-        },
-        causes: [
-          "Direct skin-to-skin contact (anthropophilic) or infected cats/dogs (zoophilic M. canis).",
-          "Fomite transmission via shared towels, gym mats, and unwashed synthetic sportswear.",
-          "Topical corticosteroid misuse ('Tinea Incognito') suppressing local skin immunity."
-        ],
-        environment: "Hot, humid climates (>70% RH), excessive perspiration, and alkaline skin pH (>6.0) from harsh soaps.",
-        allopathic: "Topical Terbinafine 1% or Clotrimazole 1% BID for 2–4 weeks; oral Terbinafine or Itraconazole for widespread cases.",
-        ayurvedicStrategy: "Requires Katu-Tikta antifungal dravyas (Chakramarda, Karanj, Gandhak) paired with mild keratolytic penetration to clear the active scaly rim."
-      },
-      {
-        id: "tinea-pedis-moccasin",
-        number: "02",
-        category: "dry",
-        name: "Tinea Pedis — Moccasin Type",
-        driveFolderMatch: ["2 tinea pedis", "moccasin"],
-        subtitle: "Chronic Hyperkeratotic Plantar Dermatophytosis",
-        pathogens: "Trichophyton rubrum (90%+ of chronic cases), Epidermophyton floccosum",
-        presentation: "Diffuse hyperkeratosis with fine, silvery, powdery scaling over a faintly red base coating the sole and lateral borders like a moccasin shoe.",
-        locationGalleries: [
-          {
-            locName: "Plantar Surfaces (Soles & Heels)",
-            driveSubfolderMatch: ["plantar", "soles", "heels"],
-            siteNote: "Thickest stratum corneum (600 µm); powdery scale accentuates inside plantar skin furrows.",
-            images: []
-          },
-          {
-            locName: "Medial & Lateral Foot Borders",
-            driveSubfolderMatch: ["medial", "lateral", "borders"],
-            siteNote: "Diagnostic 'moccasin slipper line' where hyperkeratotic plantar skin meets thin dorsal foot skin.",
-            images: []
-          },
-          {
-            locName: "Associated Unilateral Palm ('Two Feet–One Hand' Syndrome)",
-            driveSubfolderMatch: ["unilateral palm", "two feet", "hand"],
-            siteNote: "Auto-inoculation onto the dominant scratching hand causing dry diffuse palmar scaling.",
-            images: []
-          }
-        ],
-        severity: {
-          mild: {
-            label: "Grade 1: Mild (Crease Scaling)",
-            summary: "Subtle flour-like white scaling confined to plantar skin furrows with minimal thickening or itching.",
-            ayurvedicRx: "Nightly warm Triphala + Saindhava Lavana foot soak followed by Karanja-Turmeric penetrative lotion."
-          },
-          moderate: {
-            label: "Grade 2: Moderate (Diffuse Moccasin)",
-            summary: "Confluent silvery hyperkeratosis covering the weight-bearing sole with a sharp demarcation line along the foot border.",
-            ayurvedicRx: "Keratolytic foot balm combining Tankana Bhasma (borax), Kokum butter, Chakramarda extract, and Salicylic/Urea base."
-          },
-          severe: {
-            label: "Grade 3: Severe / Chronic (Fissured Pachyderma)",
-            summary: "Thickened calloused plantar keratin with deep bleeding heel fissures, nail dystrophy, and unilateral palm spread.",
-            ayurvedicRx: "Phase 1 keratolytic & fissure-healing Sarjarasa + Jatyadi wax; Phase 2 antifungal maintenance across feet and nails."
-          }
-        },
-        causes: [
-          "Genetic susceptibility to persistent T. rubrum colonization and blunted Th1 immune response.",
-          "Auto-inoculation from untreated Tinea Unguium acting as a continuous fungal reservoir.",
-          "Scratching infected soles transfers arthroconidia to one hand ('Two Feet–One Hand' syndrome)."
-        ],
-        environment: "Prolonged use of closed, non-breathable footwear, hyperhidrosis, and communal wet floors.",
-        allopathic: "Topical Terbinafine or Naftifine paired with 10–40% Urea or Salicylic Acid keratolytic cream; oral Terbinafine for thick soles.",
-        ayurvedicStrategy: "Thick plantar keratin blocks ordinary herbal oils. Formulations MUST include a natural keratolytic (Tankana Bhasma / Salicylic / Urea) so antifungals reach the hyphae."
-      },
-      {
-        id: "tinea-cruris",
-        number: "03",
-        category: "dry",
-        name: "Tinea Cruris (Jock Itch)",
-        driveFolderMatch: ["3. tinea cruris", "tinea cruris"],
-        subtitle: "Superficial Dermatophytosis of the Inguinal & Crural Folds",
-        pathogens: "Epidermophyton floccosum, Trichophyton rubrum",
-        presentation: "Large, well-demarcated, half-moon scaling plaques spreading outward from the groin crease down the inner thighs with an active raised border. Spares the scrotum.",
-        locationGalleries: [
-          {
-            locName: "Inguinal Creases (Groin)",
-            driveSubfolderMatch: ["inguinal", "groin"],
-            siteNote: "Initial fold erythema and chafing; unlike Candidiasis, spares the scrotal skin.",
-            images: []
-          },
-          {
-            locName: "Upper Medial Thighs",
-            driveSubfolderMatch: ["medial thighs", "thighs"],
-            siteNote: "Symmetric arcuate plaques descending down both inner thighs with raised scaly advancing margins.",
-            images: []
-          }
-        ],
-        severity: {
-          mild: {
-            label: "Grade 1: Mild (Crease Erythema)",
-            summary: "Localized reddish-brown scaling patch tucked inside the upper inguinal crease with mild chafing.",
-            ayurvedicRx: "Daytime antifungal herbal dusting powder (Lodhra + Yashad Bhasma + Neem) + breathable cotton undergarments."
-          },
-          moderate: {
-            label: "Grade 2: Moderate (Arcuate Thigh Plaques)",
-            summary: "Bilateral half-moon plaques descending onto upper inner thighs with raised arcuate scaly borders and intense itching.",
-            ayurvedicRx: "Non-greasy aqueous cream with Daruharidra (berberine), Yashtimadhu, and Chakramarda."
-          },
-          severe: {
-            label: "Grade 3: Severe / Chronic (Lichenified Spread)",
-            summary: "Leathery lichenified hyperpigmented plaques extending across thighs, buttocks, and waistband with excoriations.",
-            ayurvedicRx: "Panchavalkala decoction wash + barrier-repairing Aloe-Berberis gel + simultaneous Tinea Pedis eradication."
-          }
-        },
-        causes: [
-          "Auto-inoculation from active Tinea Pedis via underwear dragged over infected bare feet.",
-          "Skin-on-skin friction combined with trapped sweat in the crural crease.",
-          "Sharing contaminated athletic supporters, towels, or tight gym attire."
-        ],
-        environment: "Tight synthetic underwear (polyester/nylon), hot humid weather, obesity, and prolonged sitting.",
-        allopathic: "Topical Allylamines (Terbinafine, Butenafine) or Azoles (Miconazole, Clotrimazole) for 2–3 weeks.",
-        ayurvedicStrategy: "Groin epidermis is thin and sensitive. Avoid harsh keratolytics; formulate astringent, sweat-absorbing, soothing emulsions with Yashad Bhasma, Lodhra, and Daruharidra."
-      },
-      {
-        id: "pityriasis-versicolor",
-        number: "04",
-        category: "dry",
-        name: "Pityriasis (Tinea) Versicolor",
-        driveFolderMatch: ["4. pityriasis", "versicolor"],
-        subtitle: "Superficial Lipophilic Yeast Dyspigmentation",
-        pathogens: "Malassezia globosa, Malassezia furfur (commensal lipophilic yeasts)",
-        presentation: "Fine, branny scaling macules that are hypopigmented (lighter) or hyperpigmented (tan/brown) due to azelaic acid inhibiting melanin production.",
-        locationGalleries: [
-          {
-            locName: "Upper Back & Scapulae",
-            driveSubfolderMatch: ["upper back", "scapulae"],
-            siteNote: "Highest truncal sebaceous gland density; classic 'raindrop' macules coalescing into geographic sheets.",
-            images: []
-          },
-          {
-            locName: "Anterior Chest & Sternum",
-            driveSubfolderMatch: ["anterior chest", "sternum", "chest"],
-            siteNote: "Presternal sebaceous zone; often exhibits tan-to-reddish-brown hyperpigmented macules.",
-            images: []
-          },
-          {
-            locName: "Shoulders & Base of Neck",
-            driveSubfolderMatch: ["shoulders", "neck"],
-            siteNote: "High cosmetic visibility; becomes markedly more noticeable after sun exposure.",
-            images: []
-          }
-        ],
-        severity: {
-          mild: {
-            label: "Grade 1: Mild (Perifollicular Macules)",
-            summary: "Scattered 3–8 mm round 'raindrop' macules with fine scale visible only when skin is stretched ('evoked scale sign').",
-            ayurvedicRx: "Oil-free foaming body wash with Nimba, Shikakai, and Tulsi hydrosol left on skin for 5 minutes before rinsing."
-          },
-          moderate: {
-            label: "Grade 2: Moderate (Coalescing Patches)",
-            summary: "Macules merge into map-like geographic patches across scapulae and sternum covered by dusty furfuraceous scaling.",
-            ayurvedicRx: "Oil-free aqueous carbomer gel containing Daruharidra, Bakuchi, and purified sulfur applied twice daily."
-          },
-          severe: {
-            label: "Grade 3: Severe / Chronic (Pan-Truncal Dyschromia)",
-            summary: "Confluent sheets covering >50% of torso, neck, and upper arms with marked mixed hypo/hyperpigmented discoloration.",
-            ayurvedicRx: "Weekly maintenance herbal wash + Bakuchi-Manjistha oil-free serum to restore melanocyte pigment post-clearance."
-          }
-        },
-        causes: [
-          "Dimorphic shift of resident Malassezia yeast into pathogenic mycelial form driven by excess sebum.",
-          "Application of heavy skin oils (coconut oil, olive oil) whose free fatty acids directly feed lipophilic Malassezia.",
-          "Tropical heat, heavy sweating, pregnancy, or mild immunosuppression."
-        ],
-        environment: "Hot humid summer/monsoon climates, oily skin type, and heavy oil-based topical cosmetics.",
-        allopathic: "Topical Ketoconazole 2% wash/shampoo, Selenium Sulfide 2.5% lotion, or Zinc Pyrithione cleanser.",
-        ayurvedicStrategy: "CRITICAL R&D RULE: Malassezia is lipophilic (fat-eating). Heavy oil/ghee ointments worsen it! Formulate strictly in oil-free aqueous gels, foaming washes, or hydro-alcoholic lotions."
-      },
-      {
-        id: "tinea-unguium",
-        number: "05",
-        category: "dry",
-        name: "Tinea Unguium (Onychomycosis)",
-        driveFolderMatch: ["5. tinea unguium", "onychomycosis", "unguium"],
-        subtitle: "Chronic Fungal Infection of the Nail Plate & Nail Bed",
-        pathogens: "Trichophyton rubrum (70%), Trichophyton mentagrophytes (20%), non-dermatophyte molds",
-        presentation: "Distal subungual hyperkeratosis (crumbly keratin debris under the nail tip), onycholysis (nail bed separation), and thickened yellow-brown opaque nails.",
-        locationGalleries: [
-          {
-            locName: "Great Toenails (Most Common)",
-            driveSubfolderMatch: ["great toenails", "great toe"],
-            siteNote: "Primary target (~85% of cases); fungus invades under the distal-lateral free edge toward the nail matrix.",
-            images: []
-          },
-          {
-            locName: "Lesser Toenails",
-            driveSubfolderMatch: ["lesser toenails", "lesser"],
-            siteNote: "Secondary spread across adjacent toes due to tight shoe-box compression and shared fungal reservoir.",
-            images: []
-          },
-          {
-            locName: "Fingernails (Less Common)",
-            driveSubfolderMatch: ["fingernails", "finger"],
-            siteNote: "Often associated with wet-work occupations, chronic paronychia, or 'Two Feet–One Hand' dermatophytosis.",
-            images: []
-          }
-        ],
-        severity: {
-          mild: {
-            label: "Grade 1: Mild (<25% Distal-Lateral)",
-            summary: "Localized yellow-white opacity at the distal-lateral corner affecting <25% of the nail plate; nail matrix spared.",
-            ayurvedicRx: "Weekly nail surface filing + concentrated Lavanga (Clove eugenol) + Ajwain (thymol) + Karanja trans-ungual serum BID."
-          },
-          moderate: {
-            label: "Grade 2: Moderate (25–60% Invasion)",
-            summary: "25–60% nail plate invasion with crumbly subungual keratin buildup pushing the nail up and longitudinal yellow spikes.",
-            ayurvedicRx: "Overnight keratolytic Tankana-Urea nail softening paste + daytime volatile terpene-rich antifungal nail lacquer."
-          },
-          severe: {
-            label: "Grade 3: Severe / Chronic (Total Dystrophic)",
-            summary: "100% destruction of nail plate and matrix; thickened, crumbly, horn-like nail mass across multiple digits.",
-            ayurvedicRx: "Mechanical debridement + 6–9 month trans-ungual terpene serum + systemic Ayurvedic microcirculation support."
-          }
-        },
-        causes: [
-          "Direct spread from chronic untreated Tinea Pedis.",
-          "Micro-trauma to toenails (tight running shoes, stubbing toes) breaking the hyponychium seal.",
-          "Impaired peripheral circulation, diabetes mellitus, and advanced age."
-        ],
-        environment: "Occlusive footwear, sweaty socks, communal locker rooms, and unsterilized pedicure tools.",
-        allopathic: "Oral Terbinafine (250 mg daily for 12 weeks) or Itraconazole pulse therapy; topical Efinaconazole 10% or Ciclopirox 8% lacquer.",
-        ayurvedicStrategy: "Hard nail keratin blocks large molecules. Formulate with small-molecule volatile terpenes (Clove eugenol, Ajwain thymol, Tea tree terpinen-4-ol) + keratolytic Tankana/Urea enhancers."
-      },
-      {
-        id: "cutaneous-candidiasis",
-        number: "06",
-        category: "wet",
-        name: "Cutaneous Candidiasis (Intertrigo)",
-        driveFolderMatch: ["6. cutaneous candidiasis", "candidiasis", "intertrigo"],
-        subtitle: "Macerated & Exudative Yeast Infection of Skin Folds",
-        pathogens: "Candida albicans (80–90%), Candida tropicalis, Candida glabrata",
-        presentation: "Sharply demarcated, bright 'beefy' red, heavily macerated and weeping plaques in skin folds, ringed by hallmark 'satellite pustules' scattered outside the main border.",
-        locationGalleries: [
-          {
-            locName: "Inframammary & Abdominal Folds",
-            driveSubfolderMatch: ["inframammary", "abdominal", "folds"],
-            siteNote: "Heavy skin-on-skin occlusion traps sweat; white macerated peel accumulates in the deepest crease.",
-            images: []
-          },
-          {
-            locName: "Inguinal & Genitocrural Folds",
-            driveSubfolderMatch: ["inguinal", "genitocrural", "scrotal"],
-            siteNote: "Unlike Tinea Cruris, aggressively involves the scrotum/labia with peripheral satellite pustules.",
-            images: []
-          },
-          {
-            locName: "Axillae & Finger Webs (Erosio Interdigitalis)",
-            driveSubfolderMatch: ["axillae", "finger webs", "webs"],
-            siteNote: "High sweat density and wet-work occlusion create an alkaline microenvironment ideal for Candida.",
-            images: []
-          }
-        ],
-        severity: {
-          mild: {
-            label: "Grade 1: Mild (Fold Erythema)",
-            summary: "Linear pink-to-red erythema confined strictly to the skin crease with mild moisture maceration and sweat-induced burning.",
-            ayurvedicRx: "Absorbent Ayurvedic dusting powder (Yashad Bhasma + Lodhra + Arrowroot) + soft cotton fold separator."
-          },
-          moderate: {
-            label: "Grade 2: Moderate (Beefy-Red + Satellites)",
-            summary: "Bright beefy-red glistening weeping plaque with white curd-like peeling fringe and outlying peripheral satellite pustules.",
-            ayurvedicRx: "Panchavalkala + Neem astringent wash, pat dry, then apply Yashad Bhasma + Daruharidra drying lotion."
-          },
-          severe: {
-            label: "Grade 3: Severe / Chronic (Erosive Weeping)",
-            summary: "Raw, denuded, weeping epidermal erosions and deep painful fissures with malodorous exudate and bacterial superinfection.",
-            ayurvedicRx: "Phase 1: Cooling Yashtimadhu + thin barrier paste to heal erosions; Phase 2: Astringent powder + glycemic support."
-          }
-        },
-        causes: [
-          "Skin-on-skin friction + trapped moisture breaking down the stratum corneum barrier.",
-          "Broad-spectrum systemic antibiotics wiping out competing commensal bacteria.",
-          "Uncontrolled diabetes mellitus / hyperglycemia feeding Candida yeast."
-        ],
-        environment: "Hot, humid weather, tight synthetic clothing, obesity (deep skin folds), and prolonged occlusion.",
-        allopathic: "Topical Nystatin, Clotrimazole, or Miconazole powder/cream + strict moisture control; oral Fluconazole (150 mg).",
-        ayurvedicStrategy: "CRITICAL R&D RULE: Never use heavy oils or greasy ointments in wet intertrigo. Use astringent (Stambhana) and cooling bases: Yashad Bhasma, Lodhra, Nimba, and Sphatika."
-      },
-      {
-        id: "tinea-pedis-interdigital",
-        number: "07",
-        category: "wet",
-        name: "Interdigital Tinea Pedis (Wet Athlete's Foot)",
-        driveFolderMatch: ["7. interdigital", "interdigital tinea pedis"],
-        subtitle: "Macerated & Fissured Toe-Web Dermatophytosis",
-        pathogens: "Trichophyton rubrum, Trichophyton mentagrophytes, Epidermophyton floccosum (+ secondary bacteria)",
-        presentation: "White, soggy, peeling macerated skin between the toes accompanied by painful deep fissures and frequent foul odor due to secondary bacterial superinfection.",
-        locationGalleries: [
-          {
-            locName: "4th & 5th Toe Web Space",
-            driveSubfolderMatch: ["4th", "5th", "toe web"],
-            siteNote: "Anatomically the tightest interdigital cleft; retains maximum moisture and serves as the primary entry site.",
-            images: []
-          },
-          {
-            locName: "Sub-Digital Sulcus & Multi-Web Spread",
-            driveSubfolderMatch: ["sub-digital", "multi-web", "sulcus"],
-            siteNote: "Macerated erosions spreading beneath the plantar toe crease and across the 2nd–4th toe webs.",
-            images: []
-          }
-        ],
-        severity: {
-          mild: {
-            label: "Grade 1: Mild (Dry-Moist Web Peeling)",
-            summary: "Mild erythema and superficial white peeling scale tucked inside the 4th–5th toe cleft with intermittent itching.",
-            ayurvedicRx: "Hydro-alcoholic Neem-Tulsi-Clove interdigital drop + morning application of absorbent Yashad-Lodhra foot powder."
-          },
-          moderate: {
-            label: "Grade 2: Moderate (Soggy Maceration & Fissure)",
-            summary: "Thick, white, boggy macerated skin peeling away to reveal a raw red base and a painful central fissure in the toe web.",
-            ayurvedicRx: "Astringent Triphala + Sphatika (alum) soak to dry maceration, followed by Haridra-Daruharidra antimicrobial gel."
-          },
-          severe: {
-            label: "Grade 3: Severe / Chronic (Dermatophytosis Complex)",
-            summary: "Deep, weeping, malodorous ulceration with greenish/purulent bacterial co-infection (Pseudomonas/Staph) and cellulitis risk.",
-            ayurvedicRx: "Broad-spectrum antimicrobial Panchavalkala + Nimba + Jatyadi wash/dressing; use cotton toe spacers to aerate clefts."
-          }
-        },
-        causes: [
-          "Walking barefoot in wet public areas (swimming pools, locker rooms, communal showers).",
-          "Tight shoes compressing the 4th and 5th toes together, trapping sweat.",
-          "Secondary bacterial invasion once fungal enzymes breach the soggy epidermal barrier."
-        ],
-        environment: "Occlusive non-breathable footwear, damp socks, hyperhidrosis, and hot humid climates.",
-        allopathic: "Topical Terbinafine, Clotrimazole, or Ciclopirox solution/gel (avoid thick ointments between toes).",
-        ayurvedicStrategy: "Must combine antibacterial + antifungal action (Neem, Haldi, Daruharidra, Sphatika) in a fast-drying liquid tincture or astringent powder."
-      },
-      {
-        id: "tinea-pedis-vesiculobullous",
-        number: "08",
-        category: "wet",
-        name: "Vesiculobullous Tinea Pedis (Inflammatory)",
-        driveFolderMatch: ["8. vesiculobullous", "vesiculobullous"],
-        subtitle: "Acute Blistering Type-IV Hypersensitivity Dermatophytosis",
-        pathogens: "Trichophyton mentagrophytes (zoophilic / highly inflammatory strains)",
-        presentation: "Sudden onset of intensely itchy, fluid-filled vesicles or bullae on the instep that rupture to leave raw, weeping skin rimmed by a collarette of scale.",
-        locationGalleries: [
-          {
-            locName: "Plantar Instep (Medial Arch)",
-            driveSubfolderMatch: ["instep", "medial arch", "arch"],
-            siteNote: "Non-weight-bearing arch where tense 'tapioca-like' clear vesicles and bullae remain intact before rupturing.",
-            images: []
-          },
-          {
-            locName: "Anterior Plantar & Ball of Foot",
-            driveSubfolderMatch: ["ball of foot", "anterior plantar"],
-            siteNote: "Weight-bearing pressure rapidly shears blisters here, leaving glistening weeping erosions.",
-            images: []
-          }
-        ],
-        severity: {
-          mild: {
-            label: "Grade 1: Mild (Grouped Clear Vesicles)",
-            summary: "Clusters of small (1–3 mm) deep-seated clear vesicles on a red base along the instep with intense itching.",
-            ayurvedicRx: "Cool Panchavalkala + Chandana (Sandalwood) astringent foot soak + light Neem-Aloe gel."
-          },
-          moderate: {
-            label: "Grade 2: Moderate (Bullae & Ruptured Collarettes)",
-            summary: "Vesicles coalesce into tense bullae (5–15 mm) that rupture into raw, weeping red erosions surrounded by a scaling collarette.",
-            ayurvedicRx: "Astringent drying compress (Triphala + Sphatika) to dry weeping skin, followed by cooling Yashtimadhu + Daruharidra lotion."
-          },
-          severe: {
-            label: "Grade 3: Severe / Chronic (Pustular Bullae + Id Reaction)",
-            summary: "Pustular/hemorrhagic plantar blisters incapacitating walking, accompanied by a sterile vesicular 'Id reaction' on the hands.",
-            ayurvedicRx: "Internal Pitta-pacifying Raktashodhaka (Guduchi, Manjistha, Sariva) + sterile astringent dressings before strong antifungals."
-          }
-        },
-        causes: [
-          "Delayed Type-IV cell-mediated hypersensitivity reaction to antigenic zoophilic T. mentagrophytes.",
-          "Host immune overreaction generates spongiotic epidermal blisters.",
-          "Can trigger distant sterile allergic vesicles ('dermatophytid / Id reaction') on the palms/fingers."
-        ],
-        environment: "Sudden hot weather spikes, wearing wet boots/shoes for prolonged hours, and intense exertion.",
-        allopathic: "Cool astringent compresses (Burow's solution) to dry blisters + topical Allylamine/Azole; oral Terbinafine.",
-        ayurvedicStrategy: "Acute Pitta-Kapha aggravation! Do NOT apply heating herbs on raw ruptured blisters. Cool and dry first with Chandana, Yashtimadhu, Aloe, and Panchavalkala."
-      },
-      {
-        id: "tinea-capitis-kerion",
-        number: "09",
-        category: "wet",
-        name: "Tinea Capitis with Kerion",
-        driveFolderMatch: ["9. tinea capitis", "kerion", "tinea capitis"],
-        subtitle: "Deep Inflammatory & Suppurative Scalp Dermatophytosis",
-        pathogens: "Microsporum canis (zoophilic), Trichophyton tonsurans, Trichophyton verrucosum",
-        presentation: "A severe, boggy, elevated, tender scalp mass studded with broken hair stubs and actively oozing pus from multiple follicles. Mimics a bacterial abscess.",
-        locationGalleries: [
-          {
-            locName: "Scalp Vertex & Parietal Crown",
-            driveSubfolderMatch: ["vertex", "crown", "parietal"],
-            siteNote: "Most common site in children; progresses from gray scaly patches into a boggy pus-oozing Kerion mass.",
-            images: []
-          },
-          {
-            locName: "Occipital Scalp & Posterior Hairline",
-            driveSubfolderMatch: ["occipital", "hairline"],
-            siteNote: "Accompanied by prominent occipital/cervical lymphadenopathy and matted purulent crusts.",
-            images: []
-          }
-        ],
-        severity: {
-          mild: {
-            label: "Grade 1: Mild (Scaly Alopecic Patch)",
-            summary: "Round patch of fine gray-white scalp scaling with broken-off hair shafts ('black dot' or gray patch) and minimal swelling.",
-            ayurvedicRx: "Medicated herbal hair wash (Nimba + Shikakai + Karanj) to reduce spore shedding + early systemic Krimighna herbs."
-          },
-          moderate: {
-            label: "Grade 2: Moderate (Pustular Folliculitis)",
-            summary: "Rising tender erythematous scalp plaque studded with perifollicular pustules, matted yellow crusts, and neck lymph nodes.",
-            ayurvedicRx: "Warm Panchavalkala + Triphala gentle crust-soaking wash + systemic Gandhak Rasayana & Mahamanjishthadi Kwath."
-          },
-          severe: {
-            label: "Grade 3: Severe / Chronic (Boggy Kerion & Scarring)",
-            summary: "Fulminant spongy, pus-oozing inflammatory tumor where hairs pluck out painlessly; high risk of permanent scarring alopecia.",
-            ayurvedicRx: "Systemic anti-inflammatory & antifungal protocol + soothing Yashtimadhu-Nimba compresses (DO NOT incise or drain)."
-          }
-        },
-        causes: [
-          "Zoophilic fungi from infected kittens, puppies, or farm animals provoking an intense immune response.",
-          "Child-to-child contact or shared combs, hairbrushes, caps, and unsterilized barber clippers.",
-          "Deep fungal invasion inside the hair follicle bulb below the reach of topical creams."
-        ],
-        environment: "Crowded school/household settings, close contact with domestic pets or livestock, and warm humid climates.",
-        allopathic: "MANDATORY ORAL ANTIFUNGALS (Griseofulvin, Terbinafine, or Itraconazole for 6–8 weeks) + Ketoconazole 2% shampoo.",
-        ayurvedicStrategy: "CRITICAL R&D RULE: Topical creams CANNOT penetrate deep hair follicles to cure Kerion alone. Must pair systemic oral Raktashodhaka/Krimighna medicines with soothing external washes."
-      }
-    ];
-
-    const state = {
-      filter: 'all',
-      search: '',
-      preloadedCount: 0,
-      lightbox: {
-        images: [],
-        index: 0,
-        zoomed: false
-      }
+    const PASS_INFO = {
+      '299': { label: '2-Hr Excel Dashboarding Seminar — 19 Dec (₹299)', price: '₹299' },
+      '499': { label: '3-Hr Data Analytics Special Seminar — 20 Dec (₹499)', price: '₹499' },
+      '999': { label: '3-Day Live Project Workshop — Starts 21 Dec (₹999)', price: '₹999' }
     };
 
-    function normalizeText(str) {
-      return (str || "").toLowerCase().replace(/[^a-z0-9\s]/g, " ").replace(/\s+/g, " ").trim();
-    }
+    const TAB_CONTENT = {
+      t299: `
+        <div class="grid gap-3 sm:grid-cols-2">
+          <div class="rounded-xl bg-slate-900/70 p-4 border border-slate-800">
+            <p class="text-xs font-bold text-cyan-300">Hour 1: Data Prep &amp; Logic</p>
+            <p class="mt-1 text-xs text-slate-300">Clean raw tables, build Excel Tables, apply SUMIFS &amp; XLOOKUP, and design KPI summary blocks.</p>
+          </div>
+          <div class="rounded-xl bg-slate-900/70 p-4 border border-slate-800">
+            <p class="text-xs font-bold text-emerald-300">Hour 2: Interactive Dashboard</p>
+            <p class="mt-1 text-xs text-slate-300">Connect Pivot Tables, Pivot Charts, Slicers, and Timelines into a 1-page executive dashboard.</p>
+          </div>
+        </div>`,
+      t499: `
+        <div class="grid gap-3 sm:grid-cols-3">
+          <div class="rounded-xl bg-slate-900/70 p-4 border border-slate-800">
+            <p class="text-xs font-bold text-cyan-300">Hour 1: Analytics Pillars</p>
+            <p class="mt-1 text-xs text-slate-300">Descriptive, Diagnostic, Predictive &amp; Prescriptive analytics with real business decisions.</p>
+          </div>
+          <div class="rounded-xl bg-slate-900/70 p-4 border border-slate-800">
+            <p class="text-xs font-bold text-emerald-300">Hour 2: Live Case Study</p>
+            <p class="mt-1 text-xs text-slate-300">Uncover hidden profit leaks and regional trends in messy datasets using descriptive statistics.</p>
+          </div>
+          <div class="rounded-xl bg-slate-900/70 p-4 border border-slate-800">
+            <p class="text-xs font-bold text-amber-300">Hour 3: AI &amp; Roadmap</p>
+            <p class="mt-1 text-xs text-slate-300">Combine Excel, SQL, Python &amp; Generative AI with a clear 90-day career or business action plan.</p>
+          </div>
+        </div>`,
+      t999: `
+        <div class="grid gap-3 sm:grid-cols-3">
+          <div class="rounded-xl bg-slate-900/70 p-4 border border-slate-800">
+            <p class="text-xs font-bold text-cyan-300">Day 1: Excel &amp; MySQL</p>
+            <p class="mt-1 text-xs text-slate-300">Clean raw agricultural &amp; rainfall data, split Fact/Dimension tables, and run SQL validation queries.</p>
+          </div>
+          <div class="rounded-xl bg-slate-900/70 p-4 border border-slate-800">
+            <p class="text-xs font-bold text-emerald-300">Day 2: Python EDA</p>
+            <p class="mt-1 text-xs text-slate-300">Impute missing values, cap outliers via Interquartile Range, and plot heatmaps &amp; distributions.</p>
+          </div>
+          <div class="rounded-xl bg-slate-900/70 p-4 border border-slate-800">
+            <p class="text-xs font-bold text-amber-300">Day 3: Power BI &amp; DAX</p>
+            <p class="mt-1 text-xs text-slate-300">Build a Star Schema, write dynamic DAX measures, and publish your portfolio-ready BI dashboard.</p>
+          </div>
+        </div>`
+    };
 
-    /**
-     * Preloads every image URL in memory (new Image()) so lightbox & gallery transitions are instantaneous.
-     */
-    function preloadAllGalleryImages(tree) {
-      const urls = [];
-      Object.values(tree).forEach((locMap) => {
-        Object.values(locMap).forEach((imgList) => {
-          if (Array.isArray(imgList)) {
-            imgList.forEach((item) => {
-              if (item && item.url) urls.push(item.url);
-            });
-          }
-        });
-      });
+    const passSelect = document.getElementById('passSelect');
+    const selectedPassLabel = document.getElementById('selectedPassLabel');
+    const selectedPassPrice = document.getElementById('selectedPassPrice');
+    const tabContent = document.getElementById('tab-content');
+    const tabBtns = document.querySelectorAll('.tab-btn');
 
-      let loaded = 0;
-      urls.forEach((src) => {
-        const pre = new Image();
-        pre.referrerPolicy = "no-referrer";
-        pre.onload = pre.onerror = () => {
-          loaded++;
-          state.preloadedCount = loaded;
-        };
-        pre.src = src;
-      });
-    }
-
-    /**
-     * Maps the JSON returned by the Google Apps Script Web App into INFECTIONS_DATA
-     */
-    function applyWebAppData(tree) {
-      let totalImages = 0;
-      Object.entries(tree).forEach(([infFolderName, locMap]) => {
-        const normInf = normalizeText(infFolderName);
-        const infObj = INFECTIONS_DATA.find((item) =>
-          item.driveFolderMatch.some((kw) => normInf.includes(normalizeText(kw)))
-        );
-        if (!infObj) return;
-
-        Object.entries(locMap).forEach(([locFolderName, imgList]) => {
-          if (!Array.isArray(imgList) || imgList.length === 0) return;
-          const normLoc = normalizeText(locFolderName);
-          let locObj = infObj.locationGalleries.find((lg) =>
-            lg.driveSubfolderMatch.some((kw) => normLoc.includes(normalizeText(kw)))
-          );
-          if (!locObj) {
-            locObj = {
-              locName: locFolderName,
-              driveSubfolderMatch: [normLoc],
-              siteNote: "Clinical photographic reference set.",
-              images: []
-            };
-            infObj.locationGalleries.push(locObj);
-          }
-          locObj.images = imgList;
-          totalImages += imgList.length;
-        });
-      });
-
-      if (totalImages > 0) {
-        try {
-          localStorage.setItem(CACHE_STORAGE_KEY, JSON.stringify(tree));
-        } catch (e) {}
-        preloadAllGalleryImages(tree);
-        const badge = document.getElementById("preloadStatusBadge");
-        badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> ${totalImages} Clinical Images Preloaded`;
-        badge.className = "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200";
-      }
-
-      renderAtlas();
-      return totalImages;
-    }
-
-    /**
-     * Automatically fetches from the saved DEFAULT_WEB_APP_URL on startup
-     */
-    async function fetchAndPreloadFromSavedWebApp(forceRefresh = false) {
-      const badge = document.getElementById("preloadStatusBadge");
-      const refreshBtn = document.getElementById("refreshBtn");
-
-      // 1. Hydrate immediately from localStorage cache if available so UI renders with zero wait
-      if (!forceRefresh) {
-        try {
-          const cachedRaw = localStorage.getItem(CACHE_STORAGE_KEY);
-          if (cachedRaw) {
-            const cachedTree = JSON.parse(cachedRaw);
-            applyWebAppData(cachedTree);
-          }
-        } catch (e) {}
-      }
-
-      // 2. Fetch live updates from the saved Google Apps Script Web App URL
-      try {
-        if (refreshBtn) refreshBtn.disabled = true;
-        badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse"></span> Preloading Clinical Gallery...`;
-
-        const response = await fetch(DEFAULT_WEB_APP_URL, { redirect: "follow" });
-        if (!response.ok) throw new Error(`HTTP ${response.status}`);
-        const tree = await response.json();
-        const count = applyWebAppData(tree);
-
-        if (count === 0) {
-          badge.textContent = "Connected • 0 Images Found in Subfolders";
-          badge.className = "inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-amber-50 text-amber-800 border border-amber-200";
+    function syncPassUI(val) {
+      passSelect.value = val;
+      selectedPassLabel.textContent = PASS_INFO[val].label;
+      selectedPassPrice.textContent = PASS_INFO[val].price;
+      ['299', '499', '999'].forEach(p => {
+        const card = document.getElementById('card-' + p);
+        if (p === val) {
+          card.classList.add('glass-card-active');
+        } else {
+          card.classList.remove('glass-card-active');
         }
-      } catch (err) {
-        // Keep cached data if offline; otherwise show clean status
-        if (state.preloadedCount === 0) {
-          badge.textContent = "Offline / Network Check Required";
-          badge.className = "inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-600 border border-slate-200";
-        }
-      } finally {
-        if (refreshBtn) refreshBtn.disabled = false;
-      }
-    }
-
-    function refreshLiveImages() {
-      fetchAndPreloadFromSavedWebApp(true);
-    }
-
-    function buildQuickJump() {
-      const bar = document.getElementById('quickJumpBar');
-      const pills = INFECTIONS_DATA.map((inf) => {
-        const dotColor = inf.category === 'dry' ? 'bg-amber-500' : 'bg-sky-500';
-        const shortName = inf.name.split('(')[0].split('—')[0].trim();
-        return `
-          <a href="#${inf.id}" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-slate-50 hover:bg-slate-100 text-slate-700 border border-slate-200 transition shrink-0 font-medium">
-            <span class="w-1.5 h-1.5 rounded-full ${dotColor}"></span>
-            <span>${inf.number}. ${shortName}</span>
-          </a>
-        `;
-      }).join('');
-      bar.innerHTML = `<span class="text-slate-400 font-semibold uppercase tracking-wider mr-1 shrink-0">Jump to:</span>${pills}`;
-    }
-
-    function setFilter(cat) {
-      state.filter = cat;
-      document.querySelectorAll('.filter-btn').forEach((btn) => {
-        btn.classList.remove('ring-2', 'ring-offset-1', 'ring-slate-900', 'bg-slate-900', 'text-white');
       });
-      const activeBtn = document.getElementById(`filter-${cat}`);
-      if (cat === 'all') {
-        activeBtn.classList.add('bg-slate-900', 'text-white');
-      } else {
-        activeBtn.classList.add('ring-2', 'ring-offset-1', 'ring-slate-900');
-      }
-      renderAtlas();
     }
 
-    function handleSearch(val) {
-      state.search = val.trim().toLowerCase();
-      renderAtlas();
-    }
-
-    function resetFilters() {
-      state.filter = 'all';
-      state.search = '';
-      document.getElementById('searchInput').value = '';
-      setFilter('all');
-    }
-
-    function renderAtlas() {
-      const container = document.getElementById('atlasContainer');
-      const emptyState = document.getElementById('emptyState');
-
-      const filtered = INFECTIONS_DATA.filter((inf) => {
-        if (state.filter !== 'all' && inf.category !== state.filter) return false;
-        if (!state.search) return true;
-        const haystack = [
-          inf.name,
-          inf.subtitle,
-          inf.pathogens,
-          inf.presentation,
-          inf.environment,
-          inf.ayurvedicStrategy,
-          inf.severity.mild.summary,
-          inf.severity.moderate.summary,
-          inf.severity.severe.summary,
-          ...inf.locationGalleries.map((l) => l.locName + ' ' + l.siteNote),
-          ...inf.causes
-        ].join(' ').toLowerCase();
-        return haystack.includes(state.search);
+    document.querySelectorAll('[data-pass]').forEach(card => {
+      card.addEventListener('click', () => {
+        const p = card.getAttribute('data-pass');
+        syncPassUI(p);
+        document.getElementById('register').scrollIntoView({ behavior: 'smooth' });
       });
-
-      if (filtered.length === 0) {
-        container.innerHTML = '';
-        emptyState.classList.remove('hidden');
-        return;
-      }
-
-      emptyState.classList.add('hidden');
-
-      container.innerHTML = filtered.map((inf) => {
-        const infIdx = INFECTIONS_DATA.findIndex((item) => item.id === inf.id);
-        const isDry = inf.category === 'dry';
-
-        const catBadge = isDry
-          ? `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-900 border border-amber-300"><span class="w-2 h-2 rounded-full bg-amber-600"></span>DRY &bull; KERATINOPHILIC</span>`
-          : `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold bg-sky-100 text-sky-900 border border-sky-300"><span class="w-2 h-2 rounded-full bg-sky-600"></span>WET &bull; MACERATED / EXUDATIVE</span>`;
-
-        const borderTopAccent = isDry ? 'border-t-4 border-t-amber-500' : 'border-t-4 border-t-sky-500';
-
-        // Multi-Image Anatomical Location Galleries
-        const locationGalleriesHtml = inf.locationGalleries.map((loc, locIdx) => {
-          const hasImages = loc.images && loc.images.length > 0;
-          const galleryContent = hasImages
-            ? `<div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 mt-3">
-                ${loc.images.map((imgObj, imgIdx) => `
-                  <div onclick="openLocationLightbox(${infIdx}, ${locIdx}, ${imgIdx})" class="photo-card group relative rounded-xl overflow-hidden border border-slate-700 bg-slate-900 h-48 cursor-zoom-in">
-                    <img src="${imgObj.url}" alt="${loc.locName} - ${imgObj.name}" referrerpolicy="no-referrer" decoding="async" class="w-full h-full object-cover" />
-                    <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/60 to-transparent p-2.5">
-                      <p class="text-[11px] font-medium text-white truncate">${imgObj.name}</p>
-                    </div>
-                  </div>
-                `).join('')}
-              </div>`
-            : `<div class="mt-3 p-3.5 rounded-xl border border-slate-800 bg-slate-900/60 text-xs text-slate-400">
-                No images uploaded yet in the <span class="text-slate-200 font-medium">${loc.locName}</span> folder.
-              </div>`;
-
-          return `
-            <div class="p-4 rounded-xl bg-slate-900/90 border border-slate-800">
-              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5">
-                <div class="flex items-center gap-2">
-                  <span class="px-2.5 py-0.5 rounded-md text-xs font-bold ${isDry ? 'bg-amber-500/20 text-amber-300 border border-amber-500/40' : 'bg-sky-500/20 text-sky-300 border border-sky-500/40'}">
-                    Location: ${loc.locName}
-                  </span>
-                  <span class="text-[11px] font-mono-code text-slate-400">(${loc.images.length} ${loc.images.length === 1 ? 'image' : 'images'})</span>
-                </div>
-                <span class="text-xs text-slate-400">${loc.siteNote}</span>
-              </div>
-              ${galleryContent}
-            </div>
-          `;
-        }).join('');
-
-        return `
-          <article id="${inf.id}" class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden ${borderTopAccent} scroll-mt-32">
-            <!-- Header & Overview -->
-            <div class="p-6 border-b border-slate-200">
-              <div class="flex flex-wrap items-center justify-between gap-3 mb-2">
-                <div class="flex flex-wrap items-center gap-2.5">
-                  <span class="font-mono-code text-xs font-bold px-2.5 py-1 rounded bg-slate-900 text-white">#${inf.number}</span>
-                  ${catBadge}
-                </div>
-                <span class="text-xs font-mono-code text-slate-500">${inf.locationGalleries.length} Anatomical Locations</span>
-              </div>
-
-              <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-2">${inf.name}</h2>
-              <p class="text-xs sm:text-sm font-medium text-slate-500 mt-0.5">${inf.subtitle}</p>
-              <p class="text-sm text-slate-700 leading-relaxed mt-3">${inf.presentation}</p>
-
-              <div class="mt-4 p-3 rounded-xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row sm:items-center gap-2 text-xs">
-                <span class="font-bold uppercase tracking-wider text-slate-500 shrink-0">Primary Pathogens:</span>
-                <span class="font-mono-code text-slate-900 font-medium">${inf.pathogens}</span>
-              </div>
-            </div>
-
-            <!-- Multi-Image Anatomical Location Galleries -->
-            <div class="p-6 bg-slate-950 border-b border-slate-800 space-y-4">
-              <div class="flex items-center justify-between">
-                <h3 class="text-xs font-mono-code font-bold uppercase tracking-wider text-emerald-400">
-                  Clinical Photography by Anatomical Location
-                </h3>
-              </div>
-              <div class="space-y-4">
-                ${locationGalleriesHtml}
-              </div>
-            </div>
-
-            <!-- Infection-Level Severity Progression (Mild -> Moderate -> Severe) -->
-            <div class="p-6 bg-slate-50/80 border-b border-slate-200">
-              <div class="flex items-center justify-between mb-3">
-                <h3 class="text-xs font-mono-code font-bold uppercase tracking-wider text-slate-700 flex items-center gap-2">
-                  <span class="w-2 h-2 rounded-full bg-slate-900"></span>
-                  Infection Severity Progression (${inf.name.split('(')[0].trim()})
-                </h3>
-                <span class="text-[11px] text-slate-500">Clinical Grade &amp; Stage-Calibrated Ayurvedic R&amp;D Protocol</span>
-              </div>
-
-              <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                <div class="bg-white rounded-xl border border-emerald-200 p-4 flex flex-col justify-between space-y-3">
-                  <div>
-                    <span class="inline-block px-2.5 py-0.5 rounded text-[11px] font-bold bg-emerald-100 text-emerald-900 border border-emerald-300">
-                      ${inf.severity.mild.label}
-                    </span>
-                    <p class="text-xs text-slate-700 leading-relaxed mt-2.5">${inf.severity.mild.summary}</p>
-                  </div>
-                  <div class="pt-2.5 border-t border-emerald-100">
-                    <span class="text-[10px] font-mono-code font-bold uppercase tracking-wider text-emerald-700 block">Ayurvedic R&amp;D Approach</span>
-                    <p class="text-xs text-emerald-950 leading-snug mt-0.5">${inf.severity.mild.ayurvedicRx}</p>
-                  </div>
-                </div>
-
-                <div class="bg-white rounded-xl border border-amber-200 p-4 flex flex-col justify-between space-y-3">
-                  <div>
-                    <span class="inline-block px-2.5 py-0.5 rounded text-[11px] font-bold bg-amber-100 text-amber-900 border border-amber-300">
-                      ${inf.severity.moderate.label}
-                    </span>
-                    <p class="text-xs text-slate-700 leading-relaxed mt-2.5">${inf.severity.moderate.summary}</p>
-                  </div>
-                  <div class="pt-2.5 border-t border-amber-100">
-                    <span class="text-[10px] font-mono-code font-bold uppercase tracking-wider text-amber-800 block">Ayurvedic R&amp;D Approach</span>
-                    <p class="text-xs text-amber-950 leading-snug mt-0.5">${inf.severity.moderate.ayurvedicRx}</p>
-                  </div>
-                </div>
-
-                <div class="bg-white rounded-xl border border-rose-200 p-4 flex flex-col justify-between space-y-3">
-                  <div>
-                    <span class="inline-block px-2.5 py-0.5 rounded text-[11px] font-bold bg-rose-100 text-rose-900 border border-rose-300">
-                      ${inf.severity.severe.label}
-                    </span>
-                    <p class="text-xs text-slate-700 leading-relaxed mt-2.5">${inf.severity.severe.summary}</p>
-                  </div>
-                  <div class="pt-2.5 border-t border-rose-100">
-                    <span class="text-[10px] font-mono-code font-bold uppercase tracking-wider text-rose-800 block">Ayurvedic R&amp;D Approach</span>
-                    <p class="text-xs text-rose-950 leading-snug mt-0.5">${inf.severity.severe.ayurvedicRx}</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Root Causes, Environment, Allopathic Baseline & Ayurvedic Strategy -->
-            <div class="p-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 bg-white">
-              <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/90">
-                <h3 class="text-xs font-bold uppercase tracking-wider text-slate-900 mb-2 flex items-center gap-1.5">
-                  <span class="w-1.5 h-1.5 rounded-full bg-rose-500"></span>
-                  Cause of Happening &amp; Triggers
-                </h3>
-                <ul class="space-y-1.5 text-xs text-slate-700 leading-relaxed">
-                  ${inf.causes.map((c) => `<li class="flex items-start gap-1.5"><span class="text-slate-400 font-bold">&bull;</span><span>${c}</span></li>`).join('')}
-                </ul>
-              </div>
-
-              <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/90">
-                <h3 class="text-xs font-bold uppercase tracking-wider text-slate-900 mb-2 flex items-center gap-1.5">
-                  <span class="w-1.5 h-1.5 rounded-full bg-sky-500"></span>
-                  Microenvironment &amp; Host Factors
-                </h3>
-                <p class="text-xs text-slate-700 leading-relaxed">${inf.environment}</p>
-              </div>
-
-              <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/90">
-                <h3 class="text-xs font-bold uppercase tracking-wider text-slate-900 mb-2 flex items-center gap-1.5">
-                  <span class="w-1.5 h-1.5 rounded-full bg-indigo-500"></span>
-                  Standard Allopathic Baseline
-                </h3>
-                <p class="text-xs text-slate-700 leading-relaxed">${inf.allopathic}</p>
-              </div>
-
-              <div class="p-4 rounded-xl bg-emerald-50/70 border border-emerald-200">
-                <h3 class="text-xs font-bold uppercase tracking-wider text-emerald-900 mb-2 flex items-center gap-1.5">
-                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
-                  Core Ayurvedic R&amp;D Strategy
-                </h3>
-                <p class="text-xs text-emerald-950 leading-relaxed">${inf.ayurvedicStrategy}</p>
-              </div>
-            </div>
-          </article>
-        `;
-      }).join('');
-    }
-
-    // Lightbox Functions
-    function openLocationLightbox(infIdx, locIdx, imgIdx) {
-      const inf = INFECTIONS_DATA[infIdx];
-      const loc = inf.locationGalleries[locIdx];
-      state.lightbox = {
-        images: loc.images.map((item) => ({
-          ...item,
-          infName: inf.name,
-          locName: loc.locName
-        })),
-        index: imgIdx,
-        zoomed: false
-      };
-      updateLightboxView();
-      document.getElementById('lightboxModal').classList.remove('hidden');
-      document.body.style.overflow = 'hidden';
-    }
-
-    function closeLightbox() {
-      document.getElementById('lightboxModal').classList.add('hidden');
-      document.body.style.overflow = '';
-    }
-
-    function toggleLightboxZoom() {
-      state.lightbox.zoomed = !state.lightbox.zoomed;
-      const img = document.getElementById('lbImage');
-      const btn = document.getElementById('lbZoomBtn');
-      if (state.lightbox.zoomed) {
-        img.classList.remove('lightbox-normal');
-        img.classList.add('lightbox-zoomed');
-        btn.textContent = 'Reset Zoom (1x)';
-      } else {
-        img.classList.remove('lightbox-zoomed');
-        img.classList.add('lightbox-normal');
-        btn.textContent = 'Zoom 1.65x';
-      }
-    }
-
-    function stepLightbox(delta) {
-      const len = state.lightbox.images.length;
-      if (len === 0) return;
-      state.lightbox.index = (state.lightbox.index + delta + len) % len;
-      state.lightbox.zoomed = false;
-      updateLightboxView();
-    }
-
-    function updateLightboxView() {
-      const item = state.lightbox.images[state.lightbox.index];
-      if (!item) return;
-      document.getElementById('lbSubTag').textContent = `${item.locName} • Image ${state.lightbox.index + 1} of ${state.lightbox.images.length}`;
-      document.getElementById('lbTitle').textContent = `${item.infName} — ${item.name}`;
-      document.getElementById('lbCaption').textContent = `Clinical Reference: ${item.name}`;
-
-      const img = document.getElementById('lbImage');
-      img.classList.remove('lightbox-zoomed');
-      img.classList.add('lightbox-normal');
-      document.getElementById('lbZoomBtn').textContent = 'Zoom 1.65x';
-      img.src = item.url;
-    }
-
-    // Differential Modal
-    function openDiffModal() {
-      document.getElementById('diffModal').classList.remove('hidden');
-      document.body.style.overflow = 'hidden';
-    }
-    function closeDiffModal() {
-      document.getElementById('diffModal').classList.add('hidden');
-      document.body.style.overflow = '';
-    }
-
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') {
-        closeLightbox();
-        closeDiffModal();
-      } else if (!document.getElementById('lightboxModal').classList.contains('hidden')) {
-        if (e.key === 'ArrowRight') stepLightbox(1);
-        if (e.key === 'ArrowLeft') stepLightbox(-1);
-      }
     });
 
-    // Boot: Build index, render layout, and automatically fetch + preload images from saved Web App URL
-    buildQuickJump();
-    renderAtlas();
-    fetchAndPreloadFromSavedWebApp(false);
+    passSelect.addEventListener('change', (e) => syncPassUI(e.target.value));
+
+    function setActiveTab(tabId) {
+      tabContent.innerHTML = TAB_CONTENT[tabId];
+      tabBtns.forEach(btn => {
+        if (btn.getAttribute('data-tab') === tabId) {
+          btn.className = 'tab-btn rounded-lg px-2 sm:px-3.5 py-2.5 sm:py-2 text-[11px] sm:text-xs font-bold bg-cyan-400 text-slate-950 transition text-center';
+        } else {
+          btn.className = 'tab-btn rounded-lg px-2 sm:px-3.5 py-2.5 sm:py-2 text-[11px] sm:text-xs font-bold bg-slate-800 text-slate-300 hover:text-white transition text-center';
+        }
+      });
+    }
+    tabBtns.forEach(btn => btn.addEventListener('click', () => setActiveTab(btn.getAttribute('data-tab'))));
+    setActiveTab('t999');
+
+    const regForm = document.getElementById('regForm');
+    const formError = document.getElementById('formError');
+    const successBox = document.getElementById('successBox');
+    const successSummary = document.getElementById('successSummary');
+    const waLink = document.getElementById('waLink');
+
+    regForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('fullName').value.trim();
+      const phone = document.getElementById('phone').value.trim().replace(/\D/g, '');
+      const email = document.getElementById('email').value.trim();
+      const role = document.getElementById('role').value;
+      const pass = passSelect.value;
+      const consent = document.getElementById('consent').checked;
+
+      if (!name || phone.length < 10 || !email.includes('@') || !consent) {
+        formError.textContent = 'Please enter your full name, a valid 10-digit WhatsApp number, email address, and accept the consent checkbox.';
+        formError.classList.remove('hidden');
+        return;
+      }
+      formError.classList.add('hidden');
+
+      const passText = PASS_INFO[pass].label;
+      const msg = `Hi! I want to confirm my seat for Data Analytics:%0A• Name: ${encodeURIComponent(name)}%0A• Phone: ${encodeURIComponent(phone)}%0A• Email: ${encodeURIComponent(email)}%0A• Role: ${encodeURIComponent(role)}%0A• Pass: ${encodeURIComponent(passText)}`;
+      waLink.href = `https://wa.me/918980821213?text=${msg}`;
+      successSummary.innerHTML = `Thanks <strong class="text-white">${name}</strong>! Your pass (<strong class="text-amber-300">${passText}</strong>) is ready. Tap below to send your registration on WhatsApp and receive payment &amp; joining details.`;
+
+      regForm.classList.add('hidden');
+      successBox.classList.remove('hidden');
+    });
+
+    document.getElementById('editBtn').addEventListener('click', () => {
+      successBox.classList.add('hidden');
+      regForm.classList.remove('hidden');
+    });
+
+    const privacyModal = document.getElementById('privacyModal');
+    const openModal = () => privacyModal.classList.remove('hidden');
+    const closeModal = () => privacyModal.classList.add('hidden');
+    document.getElementById('openPrivacy').addEventListener('click', openModal);
+    document.getElementById('footerPrivacy').addEventListener('click', openModal);
+    document.getElementById('closePrivacy').addEventListener('click', closeModal);
+    document.getElementById('okPrivacy').addEventListener('click', closeModal);
   </script>
 </body>
 </html>
