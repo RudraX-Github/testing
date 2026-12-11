@@ -340,9 +340,6 @@
   </div>
 
   <script>
-    // PASTE YOUR RAZORPAY KEY ID FROM RAZORPAY DASHBOARD (Account & Settings -> API Keys)
-    const RAZORPAY_KEY_ID = 'rzp_live_REPLACE_WITH_YOUR_KEY';
-
     const PASS_INFO = {
       '299': { label: '2-Hr Excel Dashboarding Seminar — 19 Dec (₹299)', price: '₹299', amountPaise: 29900, date: '19 December' },
       '499': { label: '3-Hr Data Analytics Special Seminar — 20 Dec (₹499)', price: '₹499', amountPaise: 49900, date: '20 December' },
@@ -445,7 +442,7 @@
     const paymentIdDisplay = document.getElementById('paymentIdDisplay');
     const waLink = document.getElementById('waLink');
 
-    regForm.addEventListener('submit', (e) => {
+    regForm.addEventListener('submit', async (e) => {
       e.preventDefault();
       const name = document.getElementById('fullName').value.trim();
       const phone = document.getElementById('phone').value.trim().replace(/\D/g, '');
@@ -466,57 +463,106 @@
         return;
       }
 
-      if (RAZORPAY_KEY_ID === 'rzp_live_REPLACE_WITH_YOUR_KEY') {
-        formError.textContent = 'Registration payments are not configured yet. Please add your live API key in the page script.';
-        formError.classList.remove('hidden');
-        return;
-      }
-
       formError.classList.add('hidden');
       const selected = PASS_INFO[pass];
+      const originalBtnText = payBtn.textContent;
+      payBtn.disabled = true;
+      payBtn.textContent = 'Preparing secure checkout...';
 
-      const options = {
-        key: RAZORPAY_KEY_ID,
-        amount: selected.amountPaise,
-        currency: 'INR',
-        name: 'Data Analytics Live',
-        description: selected.label,
-        prefill: {
-          name: name,
-          email: email,
-          contact: phone
-        },
-        notes: {
-          role: role,
-          program: selected.label,
-          event_date: selected.date
-        },
-        theme: {
-          color: '#10b981'
-        },
-        handler: function (response) {
-          const payId = response.razorpay_payment_id;
-          paymentIdDisplay.textContent = payId;
-          const msg = `Hi! My Razorpay payment is complete for Data Analytics:%0A• Payment ID: ${encodeURIComponent(payId)}%0A• Name: ${encodeURIComponent(name)}%0A• Phone: ${encodeURIComponent(phone)}%0A• Email: ${encodeURIComponent(email)}%0A• Role: ${encodeURIComponent(role)}%0A• Pass: ${encodeURIComponent(selected.label)}`;
-          waLink.href = `https://wa.me/918980821213?text=${msg}`;
-          successSummary.innerHTML = `Thanks <strong class="text-white">${name}</strong>! Your payment for <strong class="text-amber-300">${selected.label}</strong> is confirmed. Tap below to receive your joining link &amp; project files on WhatsApp.`;
-          regForm.classList.add('hidden');
-          successBox.classList.remove('hidden');
-        },
-        modal: {
-          ondismiss: function () {
-            formError.textContent = 'Payment was not completed. Please complete payment to confirm your seat.';
-            formError.classList.remove('hidden');
-          }
+      try {
+        const orderRes = await fetch('/api/create-order', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            pass: pass,
+            amount: selected.amountPaise,
+            currency: 'INR',
+            receipt: `seat_${pass}_${Date.now()}`
+          })
+        });
+
+        const orderData = await orderRes.json();
+        if (!orderRes.ok || !orderData.order_id || !orderData.key_id) {
+          throw new Error(orderData.error || 'Could not create payment order. Please try again.');
         }
-      };
 
-      const rzp = new Razorpay(options);
-      rzp.on('payment.failed', function (resp) {
-        formError.textContent = 'Payment failed: ' + (resp.error && resp.error.description ? resp.error.description : 'Please try another UPI app or card.');
+        const options = {
+          key: orderData.key_id,
+          amount: orderData.amount,
+          currency: orderData.currency,
+          order_id: orderData.order_id,
+          name: 'Data Analytics Live',
+          description: selected.label,
+          prefill: {
+            name: name,
+            email: email,
+            contact: phone
+          },
+          notes: {
+            role: role,
+            program: selected.label,
+            event_date: selected.date
+          },
+          theme: {
+            color: '#10b981'
+          },
+          handler: async function (response) {
+            try {
+              payBtn.textContent = 'Verifying payment...';
+              const verifyRes = await fetch('/api/verify-payment', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                  razorpay_order_id: response.razorpay_order_id,
+                  razorpay_payment_id: response.razorpay_payment_id,
+                  razorpay_signature: response.razorpay_signature
+                })
+              });
+
+              const verifyData = await verifyRes.json();
+              if (!verifyRes.ok || !verifyData.verified) {
+                throw new Error(verifyData.error || 'Payment verification failed.');
+              }
+
+              const payId = response.razorpay_payment_id;
+              paymentIdDisplay.textContent = payId;
+              const msg = `Hi! My payment is verified and seat is confirmed for Data Analytics:%0A• Payment ID: ${encodeURIComponent(payId)}%0A• Order ID: ${encodeURIComponent(response.razorpay_order_id)}%0A• Name: ${encodeURIComponent(name)}%0A• Phone: ${encodeURIComponent(phone)}%0A• Email: ${encodeURIComponent(email)}%0A• Role: ${encodeURIComponent(role)}%0A• Pass: ${encodeURIComponent(selected.label)}`;
+              waLink.href = `https://wa.me/918980821213?text=${msg}`;
+              successSummary.innerHTML = `Thanks <strong class="text-white">${name}</strong>! Your payment for <strong class="text-amber-300">${selected.label}</strong> is verified and confirmed. Tap below to receive your joining link &amp; project files on WhatsApp.`;
+              regForm.classList.add('hidden');
+              successBox.classList.remove('hidden');
+            } catch (verifyErr) {
+              formError.textContent = verifyErr.message || 'Payment verification failed. Please contact support.';
+              formError.classList.remove('hidden');
+            } finally {
+              payBtn.disabled = false;
+              payBtn.textContent = originalBtnText;
+            }
+          },
+          modal: {
+            ondismiss: function () {
+              payBtn.disabled = false;
+              payBtn.textContent = originalBtnText;
+              formError.textContent = 'Payment was not completed. Please complete payment to confirm your seat.';
+              formError.classList.remove('hidden');
+            }
+          }
+        };
+
+        const rzp = new Razorpay(options);
+        rzp.on('payment.failed', function (resp) {
+          payBtn.disabled = false;
+          payBtn.textContent = originalBtnText;
+          formError.textContent = 'Payment failed: ' + (resp.error && resp.error.description ? resp.error.description : 'Please try another UPI app or card.');
+          formError.classList.remove('hidden');
+        });
+        rzp.open();
+      } catch (err) {
+        payBtn.disabled = false;
+        payBtn.textContent = originalBtnText;
+        formError.textContent = err.message || 'Unable to start checkout. Make sure the backend API is running.';
         formError.classList.remove('hidden');
-      });
-      rzp.open();
+      }
     });
 
     document.getElementById('editBtn').addEventListener('click', () => {
