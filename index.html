@@ -481,7 +481,13 @@
           })
         });
 
-        const orderData = await orderRes.json();
+        const orderText = await orderRes.text();
+        let orderData = {};
+        try {
+          orderData = JSON.parse(orderText);
+        } catch (e) {
+          throw new Error(`API endpoint /api/create-order returned HTTP ${orderRes.status} (${orderText.slice(0, 60)}). Ensure the api/ folder and package.json are at your Vercel project root.`);
+        }
         if (!orderRes.ok || !orderData.order_id || !orderData.key_id) {
           throw new Error(orderData.error || 'Could not create payment order. Please try again.');
         }
@@ -515,11 +521,26 @@
                 body: JSON.stringify({
                   razorpay_order_id: response.razorpay_order_id,
                   razorpay_payment_id: response.razorpay_payment_id,
-                  razorpay_signature: response.razorpay_signature
+                  razorpay_signature: response.razorpay_signature,
+                  attendee: {
+                    name: name,
+                    phone: phone,
+                    email: email,
+                    role: role,
+                    program: selected.label,
+                    amount_inr: selected.amountPaise / 100,
+                    event_date: selected.date
+                  }
                 })
               });
 
-              const verifyData = await verifyRes.json();
+              const verifyText = await verifyRes.text();
+              let verifyData = {};
+              try {
+                verifyData = JSON.parse(verifyText);
+              } catch (e) {
+                throw new Error(`API endpoint /api/verify-payment returned HTTP ${verifyRes.status}.`);
+              }
               if (!verifyRes.ok || !verifyData.verified) {
                 throw new Error(verifyData.error || 'Payment verification failed.');
               }
