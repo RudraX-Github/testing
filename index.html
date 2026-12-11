@@ -49,6 +49,23 @@
       box-shadow: 0 0 28px rgba(34, 211, 238, 0.18);
     }
   </style>
+  <!-- Meta Pixel Code -->
+  <script>
+  !function(f,b,e,v,n,t,s)
+  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+  n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];
+  s.parentNode.insertBefore(t,s)}(window, document,'script',
+  'https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', '1903788061055426');
+  fbq('track', 'PageView');
+  </script>
+  <noscript><img height="1" width="1" style="display:none"
+  src="https://www.facebook.com/tr?id=1903788061055426&ev=PageView&noscript=1"
+  /></noscript>
+  <!-- End Meta Pixel Code -->
 </head>
 <body class="aura-bg min-h-screen overflow-x-hidden antialiased selection:bg-cyan-400/30 selection:text-white">
 
@@ -550,6 +567,10 @@
               const msg = `Hi! My payment is verified and seat is confirmed for Data Analytics:%0A• Payment ID: ${encodeURIComponent(payId)}%0A• Order ID: ${encodeURIComponent(response.razorpay_order_id)}%0A• Name: ${encodeURIComponent(name)}%0A• Phone: ${encodeURIComponent(phone)}%0A• Email: ${encodeURIComponent(email)}%0A• Role: ${encodeURIComponent(role)}%0A• Pass: ${encodeURIComponent(selected.label)}`;
               waLink.href = `https://wa.me/918980821213?text=${msg}`;
               successSummary.innerHTML = `Thanks <strong class="text-white">${name}</strong>! Your payment for <strong class="text-amber-300">${selected.label}</strong> is verified and confirmed. Tap below to receive your joining link &amp; project files on WhatsApp.`;
+              if (typeof fbq === 'function') {
+                fbq('track', 'Lead', { value: selected.amountPaise / 100, currency: 'INR', content_name: selected.label });
+                fbq('track', 'Purchase', { value: selected.amountPaise / 100, currency: 'INR', content_name: selected.label });
+              }
               regForm.classList.add('hidden');
               successBox.classList.remove('hidden');
             } catch (verifyErr) {
@@ -577,6 +598,9 @@
           formError.textContent = 'Payment failed: ' + (resp.error && resp.error.description ? resp.error.description : 'Please try another UPI app or card.');
           formError.classList.remove('hidden');
         });
+        if (typeof fbq === 'function') {
+          fbq('track', 'InitiateCheckout', { value: selected.amountPaise / 100, currency: 'INR', content_name: selected.label });
+        }
         rzp.open();
       } catch (err) {
         payBtn.disabled = false;
