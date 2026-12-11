@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Master Data Analytics — Surat Live Seminars &amp; 3-Day Workshop</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
@@ -223,7 +224,7 @@
       <div class="text-center mb-6">
         <span class="inline-block rounded-full bg-amber-400/15 px-3 py-1 text-xs font-bold text-amber-300">Limited Seats Per Batch</span>
         <h2 class="mt-3 text-2xl sm:text-3xl font-black text-white">Register Your Seat</h2>
-        <p class="mt-1.5 text-xs sm:text-sm text-slate-400">Fill in your details below and confirm instantly on WhatsApp.</p>
+        <p class="mt-1.5 text-xs sm:text-sm text-slate-400">Fill in your details below to complete payment and confirm your seat.</p>
       </div>
 
       <form id="regForm" class="space-y-4" novalidate>
@@ -281,22 +282,26 @@
 
         <p id="formError" class="hidden rounded-lg bg-rose-500/15 border border-rose-500/30 px-3.5 py-2 text-xs text-rose-300"></p>
 
-        <button type="submit" class="w-full rounded-xl bg-gradient-to-r from-emerald-400 to-cyan-400 py-3.5 text-sm sm:text-base font-black text-slate-950 shadow-xl shadow-cyan-500/20 hover:opacity-95 transition">
-          Reserve My Seat &amp; Continue to WhatsApp →
+        <button id="payBtn" type="submit" class="w-full rounded-xl bg-gradient-to-r from-emerald-400 to-cyan-400 py-3.5 text-sm sm:text-base font-black text-slate-950 shadow-xl shadow-cyan-500/20 hover:opacity-95 transition">
+          Confirm Seat (₹999) →
         </button>
+        <p class="text-center text-[11px] text-slate-400">Instant Seat Confirmation • UPI, Cards &amp; NetBanking Supported</p>
       </form>
 
       <!-- Success State -->
       <div id="successBox" class="hidden text-center space-y-4 py-4">
         <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-emerald-500/20 text-emerald-400 text-2xl font-black">✓</div>
-        <h3 class="text-2xl font-extrabold text-white">Registration Details Ready!</h3>
+        <h3 class="text-2xl font-extrabold text-white">Payment Verified &amp; Seat Confirmed!</h3>
+        <div class="mx-auto max-w-sm rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-2.5 text-xs text-emerald-300 font-mono">
+          Payment ID: <span id="paymentIdDisplay" class="font-bold text-white"></span>
+        </div>
         <p id="successSummary" class="text-sm text-slate-300 leading-relaxed"></p>
         <div class="pt-2 flex flex-col sm:flex-row gap-3 justify-center">
           <a id="waLink" href="#" target="_blank" rel="noopener noreferrer" class="rounded-xl bg-emerald-500 px-6 py-3.5 text-sm font-extrabold text-slate-950 hover:bg-emerald-400 transition">
-            Confirm Seat on WhatsApp
+            Get Joining Link on WhatsApp
           </a>
           <button type="button" id="editBtn" class="rounded-xl border border-slate-700 px-6 py-3.5 text-sm font-semibold text-slate-300 hover:text-white transition">
-            Edit Details
+            Register Another
           </button>
         </div>
       </div>
@@ -335,10 +340,13 @@
   </div>
 
   <script>
+    // PASTE YOUR RAZORPAY KEY ID FROM RAZORPAY DASHBOARD (Account & Settings -> API Keys)
+    const RAZORPAY_KEY_ID = 'rzp_live_REPLACE_WITH_YOUR_KEY';
+
     const PASS_INFO = {
-      '299': { label: '2-Hr Excel Dashboarding Seminar — 19 Dec (₹299)', price: '₹299' },
-      '499': { label: '3-Hr Data Analytics Special Seminar — 20 Dec (₹499)', price: '₹499' },
-      '999': { label: '3-Day Live Project Workshop — Starts 21 Dec (₹999)', price: '₹999' }
+      '299': { label: '2-Hr Excel Dashboarding Seminar — 19 Dec (₹299)', price: '₹299', amountPaise: 29900, date: '19 December' },
+      '499': { label: '3-Hr Data Analytics Special Seminar — 20 Dec (₹499)', price: '₹499', amountPaise: 49900, date: '20 December' },
+      '999': { label: '3-Day Live Project Workshop — Starts 21 Dec (₹999)', price: '₹999', amountPaise: 99900, date: 'Starts 21 December' }
     };
 
     const TAB_CONTENT = {
@@ -388,6 +396,7 @@
     const passSelect = document.getElementById('passSelect');
     const selectedPassLabel = document.getElementById('selectedPassLabel');
     const selectedPassPrice = document.getElementById('selectedPassPrice');
+    const payBtn = document.getElementById('payBtn');
     const tabContent = document.getElementById('tab-content');
     const tabBtns = document.querySelectorAll('.tab-btn');
 
@@ -395,6 +404,7 @@
       passSelect.value = val;
       selectedPassLabel.textContent = PASS_INFO[val].label;
       selectedPassPrice.textContent = PASS_INFO[val].price;
+      payBtn.textContent = `Confirm Seat (${PASS_INFO[val].price}) →`;
       ['299', '499', '999'].forEach(p => {
         const card = document.getElementById('card-' + p);
         if (p === val) {
@@ -432,6 +442,7 @@
     const formError = document.getElementById('formError');
     const successBox = document.getElementById('successBox');
     const successSummary = document.getElementById('successSummary');
+    const paymentIdDisplay = document.getElementById('paymentIdDisplay');
     const waLink = document.getElementById('waLink');
 
     regForm.addEventListener('submit', (e) => {
@@ -448,15 +459,64 @@
         formError.classList.remove('hidden');
         return;
       }
+
+      if (typeof Razorpay === 'undefined') {
+        formError.textContent = 'Payment gateway failed to load. Please check your internet connection and refresh.';
+        formError.classList.remove('hidden');
+        return;
+      }
+
+      if (RAZORPAY_KEY_ID === 'rzp_live_REPLACE_WITH_YOUR_KEY') {
+        formError.textContent = 'Registration payments are not configured yet. Please add your live API key in the page script.';
+        formError.classList.remove('hidden');
+        return;
+      }
+
       formError.classList.add('hidden');
+      const selected = PASS_INFO[pass];
 
-      const passText = PASS_INFO[pass].label;
-      const msg = `Hi! I want to confirm my seat for Data Analytics:%0A• Name: ${encodeURIComponent(name)}%0A• Phone: ${encodeURIComponent(phone)}%0A• Email: ${encodeURIComponent(email)}%0A• Role: ${encodeURIComponent(role)}%0A• Pass: ${encodeURIComponent(passText)}`;
-      waLink.href = `https://wa.me/918980821213?text=${msg}`;
-      successSummary.innerHTML = `Thanks <strong class="text-white">${name}</strong>! Your pass (<strong class="text-amber-300">${passText}</strong>) is ready. Tap below to send your registration on WhatsApp and receive payment &amp; joining details.`;
+      const options = {
+        key: RAZORPAY_KEY_ID,
+        amount: selected.amountPaise,
+        currency: 'INR',
+        name: 'Data Analytics Live',
+        description: selected.label,
+        prefill: {
+          name: name,
+          email: email,
+          contact: phone
+        },
+        notes: {
+          role: role,
+          program: selected.label,
+          event_date: selected.date
+        },
+        theme: {
+          color: '#10b981'
+        },
+        handler: function (response) {
+          const payId = response.razorpay_payment_id;
+          paymentIdDisplay.textContent = payId;
+          const msg = `Hi! My Razorpay payment is complete for Data Analytics:%0A• Payment ID: ${encodeURIComponent(payId)}%0A• Name: ${encodeURIComponent(name)}%0A• Phone: ${encodeURIComponent(phone)}%0A• Email: ${encodeURIComponent(email)}%0A• Role: ${encodeURIComponent(role)}%0A• Pass: ${encodeURIComponent(selected.label)}`;
+          waLink.href = `https://wa.me/918980821213?text=${msg}`;
+          successSummary.innerHTML = `Thanks <strong class="text-white">${name}</strong>! Your payment for <strong class="text-amber-300">${selected.label}</strong> is confirmed. Tap below to receive your joining link &amp; project files on WhatsApp.`;
+          regForm.classList.add('hidden');
+          successBox.classList.remove('hidden');
+        },
+        modal: {
+          ondismiss: function () {
+            formError.textContent = 'Payment was not completed. Please complete payment to confirm your seat.';
+            formError.classList.remove('hidden');
+          }
+        }
+      };
 
-      regForm.classList.add('hidden');
-      successBox.classList.remove('hidden');
+      const rzp = new Razorpay(options);
+      rzp.on('payment.failed', function (resp) {
+        formError.textContent = 'Payment failed: ' + (resp.error && resp.error.description ? resp.error.description : 'Please try another UPI app or card.');
+        formError.classList.remove('hidden');
+      });
+      rzp.open();
     });
 
     document.getElementById('editBtn').addEventListener('click', () => {
